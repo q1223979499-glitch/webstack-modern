@@ -1,1 +1,77 @@
-{"note":"热点数据由 Muse 定期刮抖音/X 热榜写入本文件，页面读它渲染；为空时页面显示待接入。","sources":[{"items":[],"name":"抖音","updated_at":""},{"items":[],"name":"X","updated_at":""}],"updated_at":""}
+{
+  "note": "热点数据由 Muse 定期刮抖音/X 热榜写入本文件，页面读它渲染；为空时页面显示待接入。",
+  "sources": [
+    {
+      "items": [],
+      "name": "抖音",
+      "updated_at": ""
+    },
+    {
+      "items": [
+        {
+          "rank": 1,
+          "title": "الاتحاد",
+          "heat": "52.6K posts",
+          "url": "https://x.com/search?q=%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D8%AF"
+        },
+        {
+          "rank": 2,
+          "title": "#WilliamEstConcertD3",
+          "heat": "1.2M posts",
+          "url": "https://x.com/search?q=%23WilliamEstConcertD3"
+        },
+        {
+          "rank": 3,
+          "title": "#ليله_المها",
+          "heat": "",
+          "url": "https://x.com/search?q=%23%D9%84%D9%8A%D9%84%D9%87_%D8%A7%D9%84%D9%85%D9%87%D8%A7"
+        },
+        {
+          "rank": 4,
+          "title": "WILLIAMEST LEGENDARY",
+          "heat": "1M posts",
+          "url": "https://x.com/search?q=WILLIAMEST%20LEGENDARY"
+        },
+        {
+          "rank": 5,
+          "title": "#名無しのシンデレラ",
+          "heat": "10.6K posts",
+          "url": "https://x.com/search?q=%23%E5%90%8D%E7%84%A1%E3%81%AE%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9"
+        },
+        {
+          "rank": 6,
+          "title": "#세계훈끼의날",
+          "heat": "33.6K posts",
+          "url": "https://x.com/search?q=%23%EC%84%B8%EA%B3%84%ED%9B%88%EB%81%BC%EC%9D%98%EB%82%A0"
+        },
+        {
+          "rank": 7,
+          "title": "#TlyThfDohTmvDfiTp2TamOde",
+          "heat": "",
+          "url": "https://x.com/search?q=%23TlyThfDohTmvDfiTp2TamOde"
+        },
+        {
+          "rank": 8,
+          "title": "Pearl Harbor",
+          "heat": "40.8K posts",
+          "url": "https://x.com/search?q=Pearl%20Harbor"
+        },
+        {
+          "rank": 9,
+          "title": "OUR LOVE ORBITS SUNGHOON",
+          "heat": "23.3K posts",
+          "url": "https://x.com/search?q=OUR%20LOVE%20ORBITS%20SUNGHOON"
+        },
+        {
+          "rank": 10,
+          "title": "فينالدوم",
+          "heat": "",
+          "url": "https://x.com/search?q=%D9%81%D9%8A%D9%86%D8%A7%D9%84%D8%AF%D9%88%D9%85"
+        }
+      ],
+      "name": "X",
+      "updated_at": "2026-12-08 14:45"
+    }
+  ],
+  "updated_at": "2026-12-08 14:45"
+}
