@@ -81,6 +81,29 @@
                 </ul>
             </nav>
 {{sections}}
+            <!-- 今日热点：读 data/hot.json 渲染，数据由 Muse 定期更新 -->
+            <h2 class="hot-title"><i class="fa fa-fire"></i>今日热点<span class="hot-updated" id="hot-updated"></span></h2>
+            <div class="row hot-feed" id="hot-feed">
+                <div class="col-sm-12"><p class="hot-empty">热点数据待接入，Muse 定期更新后这里会显示抖音、X 的热榜。</p></div>
+            </div>
+            <script>
+            (function () {
+                function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+                fetch('data/hot.json').then(function (r) { return r.json(); }).then(function (d) {
+                    var feed = document.getElementById('hot-feed');
+                    var upd = document.getElementById('hot-updated');
+                    if (d.updated_at && upd) upd.textContent = '更新于 ' + d.updated_at;
+                    var srcs = (d.sources || []).filter(function (s) { return s.items && s.items.length; });
+                    if (!srcs.length) return; // 无数据时保持“待接入”提示
+                    feed.innerHTML = srcs.map(function (s) {
+                        var lis = s.items.slice(0, 10).map(function (it) {
+                            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="hot-rank">' + esc(it.rank) + '</span><span class="hot-item-title">' + esc(it.title) + '</span>' + (it.heat ? '<span class="hot-heat">' + esc(it.heat) + '</span>' : '') + '</a></li>';
+                        }).join('');
+                        return '<div class="col-sm-6"><div class="hot-card"><h3>' + esc(s.name) + '</h3><ol class="hot-list">' + lis + '</ol></div></div>';
+                    }).join('');
+                }).catch(function () { /* 读不到数据时保持“待接入”提示 */ });
+            })();
+            </script>
             <div id="search-empty" class="search-empty" hidden>
                 <i class="fa-search"></i>
                 <p>没有找到与 “<strong class="search-empty-q"></strong>” 相关的网站</p>

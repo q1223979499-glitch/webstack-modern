@@ -147,6 +147,7 @@ const html = fingerprint(fs.readFileSync(path.join(root, 'template.html'), 'utf8
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+if (fs.existsSync(path.join(root, 'data'))) fs.cpSync(path.join(root, 'data'), path.join(out, 'data'), { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n${site.url ? `\nSitemap: ${new URL('sitemap.xml', site.url)}\n` : ''}`);
 if (site.url) {

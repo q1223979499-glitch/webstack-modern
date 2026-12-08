@@ -1,465 +1,131 @@
 # ============================================================
-#  站点设置
+#  站点设置 — 王磊的导航站
 # ============================================================
 site:
-  title: Tony的导航站 - 开发者常用网站、AI工具与设计资源导航
-  name: Tony的导航站        # 侧栏显示的站点名（不设置 logo 时显示 favicon + 站点名）
-  description: Tony 亲自整理并长期使用的网址导航：前端/后端开发、运维与网安工具、AI 对话助手、原型设计、图标插画及 Minecraft 资源。
-  keywords: 网址导航,设计导航,工具导航
-  # 站点地址，用于 canonical、og:url、sitemap.xml 和 robots.txt；不填则不生成这些
-  url: https://nav.tonywu.top/
-  # 站长信息，写进 JSON-LD 结构化数据；不需要可删除
+  title: 王磊的导航站 - 我的域名、NAS 服务与收藏
+  name: 王磊的导航站
+  description: 王磊的个人总入口：自己的域名与子域名、家里 NAS 的服务与容器、仪表盘、今日热点、媒体库与网站收藏。
+  keywords: 网址导航,个人导航,NAS,仪表盘,热榜
+  # 站点地址，用于 canonical、og:url、sitemap.xml 和 robots.txt
+  url: https://wl.kz.ci/
   author:
-    name: Tony Wu
-    url: https://me.tonywu.top/
-    same_as:
-      - https://tonywu.top
-      - https://github.com/TonyWu2333
-  # 以下图片路径相对于仓库根目录，也可以填完整的 https:// 地址
+    name: 王磊
+    url: https://wl.kz.ci/
   favicon: assets/images/favicon.svg
-  # 想用图片 Logo 时取消下面两行注释（原版 WebStack 图片 Logo 仍在 assets/images 里）
-  # logo: assets/images/logo@2x.png                  # 侧栏展开时的 Logo
-  # logo_collapsed: assets/images/logo-collapsed@2x.png  # 侧栏收起时的 Logo
-  # 顶部右侧链接，可删除或增加
+  # 顶部右侧链接
   top_links:
-    - name: GitHub
-      icon: fa-github
-      url: https://github.com/TonyWu2333/webstack-modern
+    - name: 仪表盘
+      icon: fa-dashboard
+      url: https://dashboard.wl.kz.ci/
   # 页脚，支持 HTML
   footer: >-
-    &copy; 2026 Tony的导航站 · 主题基于
-    <a href="https://github.com/WebStackPage/WebStackPage.github.io" target="_blank"><strong>WebStack</strong></a> 美化
-  # 插入到 <head> 里的额外 HTML（比如你自己的统计代码），不需要就留空
+    &copy; 2026 王磊的导航站 · 主题基于
+    <a href="https://github.com/TonyWu2333/webstack-modern" target="_blank"><strong>WebStack 美化版</strong></a>
   head: ""
 
 # ============================================================
 #  导航数据
-#  - 一级分类：name + icon，然后二选一：
-#      links:    直接放链接
-#      children: 放二级分类（每个二级分类有 name、links，可选 badge）
-#  - 链接：title、url 必填；desc 描述可选；
-#          logo 填 assets/images/logos/ 下的文件名，或完整图片 URL，不填用默认图标
-#  - 分类图标：Font Awesome 4.2 的类名（如 fa-star，见 assets/css/fonts/fontawesome/css/font-awesome.css）
-#    或 linecons 的类名（如 linecons-star，见 assets/css/fonts/linecons/css/linecons.css）
 # ============================================================
 nav:
-  - name: 常用
+  - name: 我的域名
+    icon: fa-globe
+    links:
+      - title: wl.kz.ci
+        url: https://wl.kz.ci/
+        desc: 主站根域（现指家里，跳转 NAS）
+      - title: nas.wl.kz.ci
+        url: https://nas.wl.kz.ci/
+        desc: NAS 入口（飞牛 fnOS）
+      - title: wca.kz.ci
+        url: https://wca.kz.ci/
+        desc: 备用域名
+      - title: fj.new.tg
+        url: https://fj.new.tg/
+        desc: 备用域名
+
+  - name: NAS 服务
+    icon: fa-server
+    links:
+      - title: 飞牛 fnOS
+        url: http://172.22.22.126:5666
+        desc: NAS 本体
+      - title: T3FAP
+        url: http://172.22.22.126:8521
+        desc: 网盘搜索转存
+      - title: TgtoDrive
+        url: http://172.22.22.126:12366
+        desc: 归档 + STRM
+      - title: CloudDrive2
+        url: http://172.22.22.126:19798
+        desc: 云盘挂载
+      - title: LitePan
+        url: http://172.22.22.126:5211
+        desc: 磁力离线
+      - title: fnMonitor
+        url: http://172.22.22.126:8777
+        desc: NAS 监控
+
+  - name: 仪表盘
+    icon: fa-dashboard
+    links:
+      - title: Homarr
+        url: https://dashboard.wl.kz.ci/
+        desc: NAS 仪表盘（待部署，装好即通）
+
+  - name: 收藏网站
     icon: fa-star
     links:
-      - title: T-ON-Y的小窝
-        url: https://tonywu.top
-        logo: https://tonywu.top/favicon.ico
-        desc: 本人博客
-      - title: Tony Wu
-        url: https://me.tonywu.top/
-        logo: me-tonywu.svg
-        desc: 个人主页
+      - title: 少数派
+        url: https://sspai.com/
+        logo: https://cdn-static.sspai.com/favicon.ico
+        desc: 效率工具与数字生活
+      - title: 异次元
+        url: https://www.iplaysoft.com/
+        logo: https://www.iplaysoft.com/favicon.ico
+        desc: 软件资源
+      - title: 小众软件
+        url: https://www.appinn.com/
+        logo: https://www.appinn.com/favicon.ico
+        desc: 免费实用软件
+      - title: 今日热榜
+        url: https://tophub.today/
+        desc: 全网热榜聚合
+      - title: 阮一峰的网络日志
+        url: https://www.ruanyifeng.com/blog/
+        desc: 科技爱好者周刊
+      - title: 张鑫旭
+        url: https://www.zhangxinxu.com/
+        desc: 前端技术博客
+      - title: GitHub
+        url: https://github.com/
+        logo: https://github.com/fluidicon.png
+        desc: 代码托管平台
       - title: LINUX DO
         url: https://linux.do/
-        logo: https://cdn3.ldstatic.com/optimized/4X/6/a/6/6a6affc7b1ce8140279e959d32671304db06d5ab_2_180x180.png
         desc: 新的理想型社区
-  - name: 计算机技术
-    icon: fa-code
-    children:
-      - name: 开源
-        links:
-          - title: github
-            url: https://github.com/
-            logo: https://github.com/fluidicon.png
-            desc: 全球最大同性交友网站
-          - title: gitee
-            url: https://gitee.com/
-            logo: https://gitee.com/favicon.ico
-            desc: 国内开源平台
-          - title: sourceforge
-            url: https://sourceforge.net/
-            logo: https://a.fsdn.com/con/img/sandiego/logo-180x180.png
-            desc: 开源软件平台
-      - name: 前端
-        links:
-          - title: MDN
-            url: https://developer.mozilla.org/zh-CN/
-            logo: mdn.png
-            desc: Resources for Developers
-          - title: naiveUI
-            url: https://www.naiveui.com/zh-CN/
-            logo: https://www.naiveui.com/assets/naivelogo-BdDVTUmz.svg
-            desc: 简洁的前端UI框架
-          - title: Tailwind css
-            url: https://www.tailwindcss.cn/docs/installation
-            logo: https://www.tailwindcss.cn/favicons/apple-touch-icon.png?v=3
-            desc: 优美的css框架
-          - title: artplayer
-            url: https://artplayer.org/
-            logo: https://artplayer.org/assets/img/favicon.ico
-            desc: h5视频播放器
-          - title: Echarts
-            url: https://echarts.apache.org/zh/index.html
-            logo: https://cdn.jsdelivr.net/gh/apache/echarts-website@asf-site/zh/images/favicon.png
-            desc: 一个强大、可交互的浏览器图表库
-          - title: diffchecker
-            url: https://www.diffchecker.com/
-            logo: https://www.diffchecker.com/favicon.ico
-            desc: 文本对比工具
-          - title: Animate.css
-            url: https://animate.style/
-            logo: https://animate.style/img/favicon.ico
-            desc: 一个随时可用的CSS动画库
-          - title: daisyUI
-            url: https://daisyui.com/
-            logo: https://img.daisyui.com/images/daisyui-logo/daisyui-logomark.svg
-            desc: 基于Tailwind css的组件库
-      - name: 后端
-        links:
-          - title: express
-            url: https://expressjs.com/zh-cn/
-            logo: express.png
-            desc: nodejs框架
-          - title: S.EE（原 SM.MS）
-            url: https://s.ee/
-            logo: s-ee.ico
-            desc: 免费图床
-      - name: 运维
-        links:
-          - title: vercel
-            url: https://vercel.com/
-            logo: https://vercel.com/favicon.ico
-            desc: 静态网站部署平台
-          - title: cloudflare
-            url: https://www.cloudflare.com/zh-cn/
-            logo: https://www.cloudflare.com/favicon.ico
-            desc: CDN,DNS
-          - title: dogyun
-            url: https://console.dogyun.com/
-            logo: https://assets.dogyun.com/home/img/logo-128px.png
-            desc: 性价比服务器
-          - title: 宝塔面板
-            url: https://www.bt.cn/new/index.html
-            logo: https://www.bt.cn/favicon.ico
-            desc: 运维面板
-          - title: let's encrypt
-            url: https://letsencrypt.org/zh-cn/
-            logo: https://th.bing.com/th?id=ODLS.bfbcf7a1-9268-4e33-ac3e-67b79e91e5b6&w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2
-            desc: 免费SSL证书
-          - title: tcp.ping
-            url: https://tcp.ping.pe/
-            logo: https://tcp.ping.pe/favicon.ico
-            desc: 测试服务器端口
-      - name: 算法
-        links:
-          - title: codeforce
-            url: https://codeforces.com/
-            logo: https://th.bing.com/th?id=ODLS.8f171669-3b82-466f-8b9e-4a510209e500&w=32&h=32&qlt=90&pcl=fffffa&o=6&pid=1.2
-            desc: 俄罗斯算法比赛平台
-          - title: LeetCode
-            url: https://leetcode.cn/
-            logo: leetcode.ico
-            desc: 力扣，算法刷题平台
-      - name: 网安
-        links:
-          - title: Bugku
-            url: https://ctf.bugku.com/
-            logo: bugku.ico
-            desc: 国内CTF练习平台
-          - title: CTFHub
-            url: https://www.ctfhub.com/
-            logo: ctfhub.png
-            desc: CTF技能树与赛事日历
-      - name: 技术资讯
-        links:
-          - title: Hacker News
-            url: https://news.ycombinator.com/
-            logo: hackernews.svg
-            desc: YC旗下的科技新闻与讨论社区
-          - title: Y Combinator
-            url: https://www.ycombinator.com/
-            logo: ycombinator.ico
-            desc: 硅谷知名创业孵化器，可查YC公司库与创业课程
-          - title: Product Hunt
-            url: https://www.producthunt.com/
-            logo: producthunt.png
-            desc: 每日发现全球新产品
-          - title: AIHOT
-            url: https://aihot.news/
-            logo: aihot.png
-            desc: AI行业动态聚合，每日精选与AI日报
-  - name: 人工智能
-    icon: fa-magic
-    children:
-      - name: 对话助手
-        links:
-          - title: chatgpt
-            url: https://chat.openai.com/
-            logo: https://cdn.oaistatic.com/_next/static/media/favicon-32x32.be48395e.png
-            desc: openai的大语言模型
-          - title: Claude
-            url: https://claude.ai/
-            logo: claude.png
-            desc: Anthropic的大语言模型
-          - title: gemini
-            url: https://gemini.google.com/app
-            logo: https://www.gstatic.com/lamda/images/gemini_favicon_f069958c85030456e93de685481c559f160ea06b.png
-            desc: google的大语言模型
-          - title: Grok
-            url: https://grok.com/
-            logo: grok.png
-            desc: xAI的大语言模型
-          - title: DeepSeek
-            url: https://chat.deepseek.com/
-            logo: deepseek.png
-            desc: 深度求索的大语言模型
-          - title: 通义千问
-            url: https://www.qianwen.com/
-            logo: https://img.alicdn.com/imgextra/i4/O1CN01FOwagl1XBpyVA2QVy_!!6000000002886-2-tps-512-512.png
-            desc: 阿里的大语言模型
-          - title: 文心一言
-            url: https://yiyan.baidu.com/
-            logo: https://nlp-eb.cdn.bcebos.com/logo/favicon.ico
-            desc: 百度的大语言模型
-          - title: kimi AI
-            url: https://kimi.moonshot.cn/
-            logo: https://statics.moonshot.cn/kimi-chat/favicon.ico
-            desc: AI搜索网站
-          - title: 智谱清言
-            url: https://chatglm.cn/
-            logo: chatglm.png
-            desc: 智谱的GLM大语言模型
-          - title: 秘塔AI
-            url: https://metaso.cn/
-            logo: https://metaso.cn/favicon.ico
-            desc: AI搜索网站
-          - title: poe
-            url: https://poe.com/
-            logo: https://psc2.cf2.poecdn.net/assets/favicon.svg
-            desc: 集合全球各大模型
-      - name: 创作工具
-        links:
-          - title: suno
-            url: https://suno.com/
-            logo: https://suno.com/favicon.ico
-            desc: 音乐合成模型
-          - title: ComfyUI
-            url: https://www.comfy.org/
-            logo: https://framerusercontent.com/images/7Nhoxwn9eWYrqKjEewfXutR90U.png
-            desc: AI绘画工作流UI
-          - title: ultimate vocal
-            url: https://ultimatevocalremover.com/
-            logo: https://img1.wsimg.com/isteam/ip/27b42b0b-4e5c-4246-8229-db96bd3bf24e/GUI-Icon.png/:/rs=w:57,h:57,m
-            desc: 人声分离AI模型
-      - name: 模型与开发
-        links:
-          - title: hugging face
-            url: https://huggingface.co/
-            logo: https://huggingface.co/favicon.ico
-            desc: 著名开源AI模型与数据集网站
-          - title: kaggle
-            url: https://www.kaggle.com/
-            logo: https://www.kaggle.com/static/images/favicon.ico
-            desc: AI模型与数据集网站
-          - title: ollama
-            url: https://ollama.com/
-            logo: https://ollama.com/public/icon-64x64.png
-            desc: 本地部署AI模型
-          - title: unsloth
-            url: https://unsloth.ai/
-            logo: https://unsloth.ai/cgi/image/unsloth_logo_no_shadow_KgfOV6keeBZnffQsKUny3.png?width=96&quality=80&format=auto
-            desc: 大模型微调框架
-  - name: 产品
-    icon: fa-lightbulb-o
-    children:
-      - name: 原型设计
-        links:
-          - title: Figma
-            url: https://www.figma.com/
-            logo: figma.png
-            desc: 协作式界面设计与原型工具
-          - title: Axure
-            url: https://www.axure.com/
-            logo: axure.ico
-            desc: 高保真交互原型与需求文档
-          - title: MasterGo
-            url: https://mastergo.com/
-            logo: mastergo.png
-            desc: 国产专业 UI 设计与原型平台
-          - title: excalidraw
-            url: https://excalidraw.com/
-            logo: https://excalidraw.com/favicon-32x32.png
-            desc: 手绘原型图
-      - name: 流程图和思维导图
-        links:
-          - title: Whimsical
-            url: https://whimsical.com/
-            logo: whimsical.png
-            desc: 流程图、线框图与白板
-          - title: 幕布
-            url: https://mubu.com/
-            logo: mubu.ico
-            desc: 大纲笔记，一键生成思维导图
-          - title: XMind
-            url: https://xmind.cn/
-            logo: xmind.avif
-            desc: 经典思维导图工具
-      - name: 文档协作
-        links:
-          - title: 飞书
-            url: https://www.feishu.cn/
-            logo: feishu.png
-            desc: 字节跳动的办公协作平台
-          - title: Notion
-            url: https://www.notion.so/
-            logo: notion.png
-            desc: 笔记、文档与知识库一体化
-          - title: 语雀
-            url: https://www.yuque.com/
-            logo: yuque.svg
-            desc: 阿里的文档与知识库工具
-      - name: 社区资讯
-        links:
-          - title: 人人都是产品经理
-            url: https://www.woshipm.com/
-            logo: woshipm.ico
-            desc: 产品经理学习交流社区
-          - title: 少数派
-            url: https://sspai.com/
-            logo: sspai.ico
-            desc: 效率工具与数字生活
-          - title: 36氪
-            url: https://36kr.com/
-            logo: 36kr.png
-            desc: 科技创投资讯
-      - name: 数据分析
-        links:
-          - title: Google Analytics
-            url: https://analytics.google.com/
-            logo: google-analytics.svg
-            desc: 谷歌网站流量分析
-          - title: 百度统计
-            url: https://tongji.baidu.com/
-            logo: baidu-tongji.ico
-            desc: 百度网站流量分析
-  - name: 设计
-    icon: fa-paint-brush
-    children:
-      - name: 插画
-        links:
-          - title: unDraw
-            url: https://undraw.co/illustrations
-            logo: https://undraw.co/favicon.ico
-            desc: 可自定义主题色的插画网站
-          - title: OUCH
-            url: https://igoutu.cn/illustrations/style--pale
-            logo: ouch.png
-            desc: 可选择画风的插画网站
-      - name: icon
-        links:
-          - title: fontawesome
-            url: https://fontawesome.com/
-            logo: https://fontawesome.com/favicon.ico
-            desc: 免费icon网站
-  - name: 动漫
-    icon: fa-smile-o
+
+  - name: 媒体库
+    icon: fa-play-circle
     links:
-      - title: 次元动漫城
-        url: https://www.cycity.pro/
-        logo: cycity.png
-      - title: 樱舞动漫
-        url: https://www.maigo.cc/
-        logo: maigo.jpg
-      - title: 萌番组
-        url: https://bangumi.moe/
-        logo: bangumi-moe.png
-        desc: 动漫BT资源
-      - title: 萌番组Lite
-        url: https://bangumi.moe/lite/
-        logo: bangumi-moe.png
-        desc: 萌番组Lite版
-      - title: 动漫花园
-        url: https://www.dmhy.org/
-        logo: https://www.dmhy.org/favicon.ico
-      - title: 动漫花园镜像网站
-        url: https://garden.onekuma.cn/
-        logo: https://garden.onekuma.cn/favicon.svg
-      - title: SUBPLEASE
-        url: https://subsplease.org/
-        logo: https://subsplease.org/favicon.ico
-        desc: 全英文日漫资源
-      - title: 诸神字幕组
-        url: https://subs.kamigami.org/
-        logo: https://subs.kamigami.org/wp-content/themes/a-supercms-3.9-pro/favicon.ico
-  - name: 工具
-    icon: fa-wrench
+      - title: 音乐
+        url: https://nas.wl.kz.ci/
+        desc: 待接入 NAS 音乐库
+      - title: 视频
+        url: https://nas.wl.kz.ci/
+        desc: 待接入 NAS 影视库
+      - title: 电子书
+        url: https://nas.wl.kz.ci/
+        desc: 待接入 NAS 电子书库
+
+  - name: 热点
+    icon: fa-fire
     links:
-      - title: 123apps
-        url: https://123apps.com/cn/
-        logo: https://convert.io/static/i/v3/favicon.svg
-        desc: 强大的工具网站
-      - title: aconvert
-        url: https://www.aconvert.com/
-        logo: https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.aconvert.com&size=16
-        desc: 格式转化网站
-      - title: QRBTF
-        url: https://qrbtf.com/zh
-        logo: https://qrbtf.com/favicon.ico
-        desc: 二维码生成器
-      - title: PDFcandy
-        url: https://pdfcandy.com/cn/
-        logo: pdfcandy.ico
-        desc: PDF在线编辑
-  - name: 软件资源
-    icon: fa-download
-    links:
-      - title: portableapps
-        url: https://portableapps.com/
-        logo: https://portableapps.com/favicon.ico
-        desc: 便携式软件下载
-      - title: diakov
-        url: https://diakov.net/
-        logo: https://diakov.net/favicon.ico
-        desc: 俄国软件资源网站
-      - title: Z-Library
-        url: https://z-lib.sk/
-        logo: https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://z-lib.sk&size=64
-        desc: 电子书下载（zlib）
-  - name: 游戏
-    icon: fa-gamepad
-    children:
-      - name: 游戏下载
-        links:
-          - title: skidrowreloaded
-            url: https://www.skidrowreloaded.com/
-            logo: https://www.skidrowreloaded.com/wp-content/uploads/2018/06/cropped-faviicon-32x32.png
-            desc: 游戏资源下载
-          - title: flysheep
-            url: https://www.flysheep6.com/
-            logo: https://images.weserv.nl/?url=https://r534.com/flysheep/i/2023/02/25/5fgq.jpg
-            desc: 游戏资源避难所
-          - title: fitgirl repacks
-            url: https://fitgirl-repacks.site/
-            logo: https://fitgirl-repacks.site/favicon.ico
-            desc: 游戏repacks
-          - title: curseforge
-            url: https://www.curseforge.com/
-            logo: https://static-beta.curseforge.com/images/favicon.ico
-            desc: mods资源网站
-          - title: gamebanana
-            url: https://gamebanana.com/
-            logo: https://images.gamebanana.com/static/img/favicon/favicon.ico
-            desc: mods社区资源网站
-          - title: nexusmods
-            url: https://www.nexusmods.com/
-            logo: https://www.nexusmods.com/favicon.ico
-            desc: n网
-          - title: freeTP
-            url: https://freetp.org/
-            logo: https://freetp.org/favicon.ico
-            desc: 联机补丁
-      - name: minecraft
-        links:
-          - title: mc百科
-            url: https://www.mcmod.cn/
-            logo: https://www.mcmod.cn/static/public/images/favicon.ico
-            desc: 模组信息查询
-          - title: modrinth
-            url: https://modrinth.com/
-            logo: https://modrinth.com/favicon-light.ico
-            desc: The place for Minecraft
+      - title: 抖音热榜
+        url: https://www.douyin.com/hot
+        desc: 抖音热点榜单
+      - title: X 热趋势
+        url: https://x.com/explore/tabs/trending
+        desc: X 热门趋势
+      - title: 今日热榜
+        url: https://tophub.today/
+        desc: 全网热榜聚合

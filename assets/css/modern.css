@@ -869,3 +869,73 @@ footer.main-footer .go-up a:hover {
         transform: none;
     }
 }
+
+/* ---- 今日热点（读 data/hot.json 渲染） ---- */
+.main-content h2.hot-title {
+    margin: 28px 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+}
+.main-content h2.hot-title i {
+    margin-right: 8px;
+    color: var(--accent);
+}
+.hot-updated {
+    margin-left: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-2);
+}
+.hot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-top: 12px;
+}
+.hot-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+.hot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.hot-list li a {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+}
+.hot-list li:last-child a {
+    border-bottom: 0;
+}
+.hot-list li a:hover .hot-item-title {
+    color: var(--accent);
+}
+.hot-rank {
+    min-width: 20px;
+    font-weight: 700;
+    color: var(--accent);
+}
+.hot-item-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.hot-heat {
+    font-size: 12px;
+    color: var(--text-2);
+}
+.hot-empty {
+    padding: 8px 0;
+    color: var(--text-2);
+}
