@@ -32,7 +32,7 @@ nav:
     links:
       - title: wl.kz.ci
         url: https://wl.kz.ci/
-        desc: 主站根域（现指家里，跳转 NAS）
+        desc: 个人总入口主站
       - title: nas.wl.kz.ci
         url: https://nas.wl.kz.ci/
         desc: NAS 入口（飞牛 fnOS）
