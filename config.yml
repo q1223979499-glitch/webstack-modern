@@ -64,6 +64,9 @@ nav:
       - title: fnMonitor
         url: http://172.22.22.126:8777
         desc: NAS 监控
+      - title: HomeAssistant
+        url: https://ha.06516826.xyz:8443/
+        desc: 智能家居
 
   - name: 仪表盘
     icon: fa-dashboard
