@@ -71,62 +71,68 @@
       "items": [
         {
           "rank": 1,
-          "title": "\#キテルヤツウィーク",
-          "heat": "",
-          "url": "https://x.com/search?q=%23%E3%82%AD%E3%83%86%E3%83%AB%E3%83%A4%E3%83%84%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF"
+          "title": "#名無しのシンデレラ",
+          "heat": "10.6K posts",
+          "url": "https://x.com/search?q=%23%E5%90%8D%E7%84%A1%E3%81%97%E3%81%AE%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9"
         },
         {
           "rank": 2,
-          "title": "AAA 레드카펫",
+          "title": "#포토그레이",
           "heat": "",
-          "url": "https://x.com/search?q=AAA+%EB%A0%88%EB%93%9C%EC%B9%B4%ED%8E%AB"
+          "url": "https://x.com/search?q=%23%ED%8F%AC%ED%86%A0%EA%B7%B8%EB%A0%88%EC%9D%B4"
         },
         {
           "rank": 3,
-          "title": "\#アンガー0",
-          "heat": "",
-          "url": "https://x.com/search?q=%23%E3%82%A2%E3%83%B3%E3%82%AC%E3%83%BC0"
-        },
-        {
-          "rank": 4,
-          "title": "수많은 아이돌",
-          "heat": "",
-          "url": "https://x.com/search?q=%EC%88%98%EB%A7%8E%EC%9D%80+%EC%95%84%EC%9D%B4%EB%8F%8C"
-        },
-        {
-          "rank": 5,
-          "title": "\#SynchroNote",
+          "title": "#SynchroNote",
           "heat": "",
           "url": "https://x.com/search?q=%23SynchroNote"
         },
         {
-          "rank": 6,
-          "title": "\#앙스타",
+          "rank": 4,
+          "title": "벤치마크",
           "heat": "",
-          "url": "https://x.com/search?q=%23%EC%95%99%EC%8A%A4%ED%83%80"
+          "url": "https://x.com/search?q=%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC"
         },
         {
-          "rank": 7,
-          "title": "\#音楽年齢",
+          "rank": 5,
+          "title": "#音楽年齢",
           "heat": "",
           "url": "https://x.com/search?q=%23%E9%9F%B3%E6%A5%BD%E5%B9%B4%E9%BD%A2"
         },
         {
-          "rank": 8,
-          "title": "KEONHO STEALS THE SPOTLIGHT",
+          "rank": 6,
+          "title": "보고 차단할 확률",
           "heat": "",
-          "url": "https://x.com/search?q=KEONHO+STEALS+THE+SPOTLIGHT"
+          "url": "https://x.com/search?q=%EB%B3%B4%EA%B3%A0%20%EC%B0%A8%EB%8B%A8%ED%95%A0%20%ED%99%95%EB%A5%A0"
+        },
+        {
+          "rank": 7,
+          "title": "アニソン年齢",
+          "heat": "",
+          "url": "https://x.com/search?q=%E3%82%A2%E3%83%8B%E3%82%BD%E3%83%B3%E5%B9%B4%E9%BD%A2"
+        },
+        {
+          "rank": 8,
+          "title": "가요대전",
+          "heat": "",
+          "url": "https://x.com/search?q=%EA%B0%80%EC%9A%94%EB%8C%80%EC%A0%84"
         },
         {
           "rank": 9,
-          "title": "IKEONIC",
+          "title": "#南田南弁護士は天才肌",
+          "heat": "23.2K posts",
+          "url": "https://x.com/search?q=%23%E5%8D%97%E7%94%B0%E5%8D%97%E5%BC%81%E8%AD%B7%E5%A3%AB%E3%81%AF%E5%A4%A9%E6%89%8D%E8%82%8C"
+        },
+        {
+          "rank": 10,
+          "title": "버블 프사",
           "heat": "",
-          "url": "https://x.com/search?q=IKEONIC"
+          "url": "https://x.com/search?q=%EB%B2%84%EB%B8%94%20%ED%94%84%EC%82%AC"
         }
       ],
       "name": "X",
-      "updated_at": "2026-12-10 23:55"
+      "updated_at": "2026-12-11 05:55"
     }
   ],
-  "updated_at": "2026-12-10 23:55"
+  "updated_at": "2026-12-11 05:55"
 }
