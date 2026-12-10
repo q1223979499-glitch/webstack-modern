@@ -52,11 +52,16 @@ ${subs}
                     </li>`;
 }).join('\n');
 
+// card icon: prefer an explicit FontAwesome class (l.icon), fall back to logo image
+const cardIcon = (l) => l.icon
+  ? `<i class="fa ${esc(l.icon)} card-fa-icon" aria-hidden="true"></i>`
+  : `<img data-src="${esc(logoSrc(l.logo))}" class="lozad img-circle" width="40" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/images/logos/default.png'">`;
+
 const card = (l) => `                <div class="col-sm-3">
                     <a class="xe-widget xe-conversations box2" href="${esc(l.url)}" target="_blank" rel="noopener" data-toggle="tooltip" data-placement="bottom" title="" data-original-title="${esc(l.url)}">
                         <div class="xe-comment-entry">
                             <span class="xe-user-img">
-                                <img data-src="${esc(logoSrc(l.logo))}" class="lozad img-circle" width="40" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/images/logos/default.png'">
+                                ${cardIcon(l)}
                             </span>
                             <div class="xe-comment">
                                 <span class="xe-user-name overflowClip_1">
