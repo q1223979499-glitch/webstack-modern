@@ -71,9 +71,9 @@
       "items": [
         {
           "rank": 1,
-          "title": "#名無しのシンデレラ",
-          "heat": "10.6K posts",
-          "url": "https://x.com/search?q=%23%E5%90%8D%E7%84%A1%E3%81%97%E3%81%AE%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9"
+          "title": "\#キテルヤツウィーク",
+          "heat": "",
+          "url": "https://x.com/search?q=%23%E3%82%AD%E3%83%86%E3%83%AB%E3%83%A4%E3%83%84%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF"
         },
         {
           "rank": 2,
@@ -83,9 +83,9 @@
         },
         {
           "rank": 3,
-          "title": "#SynchroNote",
+          "title": "\#アンガー0",
           "heat": "",
-          "url": "https://x.com/search?q=%23SynchroNote"
+          "url": "https://x.com/search?q=%23%E3%82%A2%E3%83%B3%E3%82%AC%E3%83%BC0"
         },
         {
           "rank": 4,
@@ -95,21 +95,21 @@
         },
         {
           "rank": 5,
-          "title": "#音楽年齢",
+          "title": "\#SynchroNote",
           "heat": "",
-          "url": "https://x.com/search?q=%23%E9%9F%B3%E6%A5%BD%E5%B9%B4%E9%BD%A2"
+          "url": "https://x.com/search?q=%23SynchroNote"
         },
         {
           "rank": 6,
-          "title": "\\#앙스타",
+          "title": "\#앙스타",
           "heat": "",
           "url": "https://x.com/search?q=%23%EC%95%99%EC%8A%A4%ED%83%80"
         },
         {
           "rank": 7,
-          "title": "アニソン年齢",
+          "title": "\#音楽年齢",
           "heat": "",
-          "url": "https://x.com/search?q=%E3%82%A2%E3%83%8B%E3%82%BD%E3%83%B3%E5%B9%B4%E9%BD%A2"
+          "url": "https://x.com/search?q=%23%E9%9F%B3%E6%A5%BD%E5%B9%B4%E9%BD%A2"
         },
         {
           "rank": 8,
@@ -119,20 +119,14 @@
         },
         {
           "rank": 9,
-          "title": "#南田南弁護士は天才肌",
-          "heat": "23.2K posts",
-          "url": "https://x.com/search?q=%23%E5%8D%97%E7%94%B0%E5%8D%97%E5%BC%81%E8%AD%B7%E5%A3%AB%E3%81%AF%E5%A4%A9%E6%89%8D%E8%82%8C"
-        },
-        {
-          "rank": 10,
           "title": "IKEONIC",
           "heat": "",
           "url": "https://x.com/search?q=IKEONIC"
         }
       ],
       "name": "X",
-      "updated_at": "2026-12-10 17:55"
+      "updated_at": "2026-12-10 23:55"
     }
   ],
-  "updated_at": "2026-12-10 17:55"
+  "updated_at": "2026-12-10 23:55"
 }
