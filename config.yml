@@ -180,7 +180,7 @@ nav:
         url: https://wl.kz.ci/
         icon: fa-globe
         desc: 个人总入口主站（Cloudflare）
-      - title: nas.wl.kz.ci · 8443
+      - title: nas.wl.kz.ci
         url: https://nas.wl.kz.ci:8443/
         icon: fa-hdd-o
         desc: NAS 主入口（8443 https，外网已验证）
@@ -196,27 +196,27 @@ nav:
         url: https://fj.new.tg/
         icon: fa-link
         desc: 备用域名 · 暂未指向本机
-      - title: 飞牛 fnOS · 15666
+      - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
         desc: 映射口 → 5666 面板
-      - title: LitePan · 15211
+      - title: LitePan
         url: http://nas.wl.kz.ci:15211/
         icon: fa-download
         desc: 映射口 → 5211 磁力离线
-      - title: T3FAP · 18521
+      - title: T3FAP
         url: http://nas.wl.kz.ci:18521/
         icon: fa-search
         desc: 映射口 → 8521 网盘搜索
-      - title: Homepage · 13000
+      - title: Homepage
         url: http://nas.wl.kz.ci:13000/
         icon: fa-dashboard
         desc: 映射口 → 3000 服务导航
-      - title: 紫微斗数 · 13002
+      - title: 紫微斗数
         url: http://nas.wl.kz.ci:13002/
         icon: fa-newspaper-o
         desc: 映射口 → 3002 命盘排盘
-      - title: 飞牛监控 · 18777
+      - title: 飞牛监控
         url: http://nas.wl.kz.ci:18777/
         icon: fa-tachometer
         desc: 映射口 → 8777 fnMonitor

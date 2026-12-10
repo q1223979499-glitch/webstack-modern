@@ -939,3 +939,77 @@ footer.main-footer .go-up a:hover {
     padding: 8px 0;
     color: var(--text-2);
 }
+
+/* ---- 美化第二轮（2026-12-10）：热点前三徽章、手机双列、热点卡片悬停 ---- */
+
+/* hot rank medals: top 3 get solid circular badges */
+.hot-list li:nth-child(1) .hot-rank,
+.hot-list li:nth-child(2) .hot-rank,
+.hot-list li:nth-child(3) .hot-rank {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+}
+.hot-list li:nth-child(1) .hot-rank { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.hot-list li:nth-child(2) .hot-rank { background: linear-gradient(135deg, #94a3b8, #64748b); }
+.hot-list li:nth-child(3) .hot-rank { background: linear-gradient(135deg, #d97706, #b45309); }
+
+/* hot card hover lift + row hover tint */
+.hot-card {
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s ease;
+}
+.hot-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-soft);
+}
+.hot-list li a {
+    border-radius: 8px;
+    padding: 7px 8px;
+    margin: 0 -8px;
+    transition: background-color .2s ease;
+}
+.hot-list li a:hover {
+    background: var(--surface-2);
+}
+
+/* mobile: two cards per row instead of a full-width stack */
+@media screen and (max-width: 768px) {
+    .main-content .row > .col-sm-3 {
+        float: left;
+        width: 50%;
+    }
+    .xe-widget.box2 {
+        height: 78px;
+        padding: 0 12px;
+    }
+    .xe-comment-entry {
+        gap: 10px;
+    }
+    .xe-comment-entry .card-fa-icon {
+        font-size: 22px;
+        width: 34px;
+        height: 34px;
+        line-height: 34px;
+    }
+    .xe-comment-entry img,
+    .xe-comment-entry img.img-circle {
+        width: 36px;
+        height: 36px;
+    }
+    .bm-card-actions button {
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    /* keep titles clear of the star/delete buttons, only on cards that have them */
+    .xe-widget.box2:has(.bm-card-actions) .xe-comment {
+        padding-right: 52px;
+    }
+}
