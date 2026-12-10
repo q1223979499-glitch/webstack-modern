@@ -2,9 +2,9 @@
 #  站点设置 — 王磊的导航站
 # ============================================================
 site:
-  title: 王磊的导航站 - 我的域名、NAS 服务与收藏
+  title: 王磊的导航站 - 我的网址、NAS 服务与收藏
   name: 王磊的导航站
-  description: 王磊的个人总入口：自己的域名与子域名、家里 NAS 的服务与容器、仪表盘、今日热点、媒体库与网站收藏。
+  description: 王磊的个人总入口：自己的网址与子域名、家里 NAS 的服务与容器、仪表盘、今日热点、媒体库与网站收藏。
   keywords: 网址导航,个人导航,NAS,仪表盘,热榜
   # 站点地址，用于 canonical、og:url、sitemap.xml 和 robots.txt
   url: https://wl.kz.ci/
@@ -14,121 +14,339 @@ site:
   favicon: assets/images/favicon.svg
   # 顶部右侧链接
   top_links:
-    - name: 仪表盘
+    - name: 飞牛监控
       icon: fa-dashboard
-      url: https://dashboard.wl.kz.ci/
+      url: http://nas.wl.kz.ci:18777/
   # 页脚，支持 HTML
   footer: >-
     &copy; 2026 王磊的导航站 · 主题基于
     <a href="https://github.com/TonyWu2333/webstack-modern" target="_blank"><strong>WebStack 美化版</strong></a>
-  head: ""
+  # 收藏网站的增删/收藏功能（纯前端 localStorage，不改模板渲染逻辑）
+  head: |
+    <style>
+      .card-fa-icon { font-size: 26px; width: 40px; height: 40px; line-height: 40px; text-align: center; color: var(--accent); border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--border); }
+      .bm-tools { margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .bm-tools input { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); outline: none; }
+      .bm-tools input:focus { border-color: var(--accent); }
+      .bm-tools #bm-title { width: 150px; }
+      .bm-tools #bm-url { width: 240px; }
+      .bm-tools #bm-desc { width: 180px; }
+      .bm-tools button { font: inherit; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+      .bm-tools #bm-reset { background: var(--surface-2); color: var(--text-2); }
+      .bm-tools label { color: var(--text-2); font-size: 13px; cursor: pointer; }
+      .bm-card-actions { position: absolute; top: 8px; right: 10px; display: flex; gap: 8px; z-index: 3; }
+      .bm-card-actions button { font: inherit; font-size: 16px; line-height: 1; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: var(--surface-2); color: var(--text-2); cursor: pointer; opacity: .55; transition: opacity .2s; }
+      .xe-widget.box2:hover .bm-card-actions button { opacity: 1; }
+      .bm-card-actions .bm-fav.on { color: #f59e0b; opacity: 1; }
+      .xe-widget.box2 { position: relative; }
+      @media (max-width: 768px) { .bm-tools input { width: 100%; } }
+    </style>
+    <script>
+    (function () {
+      var KEY = 'wl-nav-bookmarks-v1';
+      var state = { custom: [], favs: [], removed: [] };
+      try {
+        var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+        if (Array.isArray(raw.custom)) state.custom = raw.custom;
+        if (Array.isArray(raw.favs)) state.favs = raw.favs;
+        if (Array.isArray(raw.removed)) state.removed = raw.removed;
+      } catch (e) {}
+      function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function favSection() {
+        var hs = document.querySelectorAll('h2');
+        for (var i = 0; i < hs.length; i++) {
+          if (hs[i].textContent.indexOf('收藏网站') >= 0) return hs[i].parentNode.querySelector('.row');
+        }
+        return null;
+      }
+      function cardHtml(it, isCustom) {
+        return '<div class="col-sm-3" data-bm-url="' + esc(it.url) + '" data-bm-custom="' + (isCustom ? '1' : '0') + '">' +
+          '<div class="xe-widget xe-conversations box2">' +
+            '<div class="bm-card-actions">' +
+              '<button type="button" class="bm-fav' + (state.favs.indexOf(it.url) >= 0 ? ' on' : '') + '" title="收藏/取消收藏">&#9733;</button>' +
+              '<button type="button" class="bm-del" title="删除">&times;</button>' +
+            '</div>' +
+            '<div class="xe-comment-entry"><span class="xe-user-img"><i class="fa fa-link card-fa-icon"></i></span>' +
+              '<div class="xe-comment"><span class="xe-user-name overflowClip_1"><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><strong>' + esc(it.title) + '</strong></a></span>' +
+              '<p class="overflowClip_2">' + esc(it.desc || '') + '</p></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+      function bindCard(el) {
+        var url = el.getAttribute('data-bm-url');
+        var fav = el.querySelector('.bm-fav');
+        var del = el.querySelector('.bm-del');
+        if (!url || !fav || !del) return;
+        fav.addEventListener('click', function () {
+          var i = state.favs.indexOf(url);
+          if (i >= 0) { state.favs.splice(i, 1); fav.classList.remove('on'); }
+          else { state.favs.push(url); fav.classList.add('on'); }
+          persist(); applyFilter();
+        });
+        del.addEventListener('click', function () {
+          if (!confirm('从收藏网站中移除「' + (el.querySelector('strong') ? el.querySelector('strong').textContent : url) + '」？')) return;
+          if (el.getAttribute('data-bm-custom') === '1') {
+            state.custom = state.custom.filter(function (x) { return x.url !== url; });
+          } else {
+            if (state.removed.indexOf(url) < 0) state.removed.push(url);
+          }
+          persist(); el.style.display = 'none';
+        });
+      }
+      function applyFilter() {
+        var row = favSection(); if (!row) return;
+        var only = document.getElementById('bm-only-fav');
+        var on = only && only.checked;
+        [].forEach.call(row.querySelectorAll('[data-bm-url]'), function (el) {
+          var url = el.getAttribute('data-bm-url');
+          var hidden = state.removed.indexOf(url) >= 0;
+          el.style.display = (hidden || (on && state.favs.indexOf(url) < 0)) ? 'none' : '';
+        });
+      }
+      function init() {
+        var row = favSection(); if (!row) return;
+        [].forEach.call(row.querySelectorAll('.col-sm-3'), function (el) {
+          var a = el.querySelector('a[href]');
+          if (!a) return;
+          var url = a.getAttribute('href');
+          el.setAttribute('data-bm-url', url);
+          el.setAttribute('data-bm-custom', '0');
+          var widget = el.querySelector('.xe-widget');
+          if (!widget) return;
+          var acts = document.createElement('div');
+          acts.className = 'bm-card-actions';
+          acts.innerHTML = '<button type="button" class="bm-fav' + (state.favs.indexOf(url) >= 0 ? ' on' : '') + '" title="收藏/取消收藏">&#9733;</button>' +
+                           '<button type="button" class="bm-del" title="删除">&times;</button>';
+          widget.appendChild(acts);
+          bindCard(el);
+        });
+        state.custom.forEach(function (it) {
+          row.insertAdjacentHTML('beforeend', cardHtml(it, true));
+        });
+        [].forEach.call(row.querySelectorAll('[data-bm-custom="1"]'), bindCard);
+        var tools = document.createElement('div');
+        tools.className = 'bm-tools';
+        tools.innerHTML = '<input id="bm-title" placeholder="网站名称" maxlength="40">' +
+          '<input id="bm-url" placeholder="https://网址" maxlength="300">' +
+          '<input id="bm-desc" placeholder="一句话描述（可选）" maxlength="80">' +
+          '<button id="bm-add" type="button">添加网址</button>' +
+          '<label><input type="checkbox" id="bm-only-fav"> 只看收藏</label>' +
+          '<button id="bm-reset" type="button">恢复默认</button>';
+        row.parentNode.insertBefore(tools, row);
+        document.getElementById('bm-add').addEventListener('click', function () {
+          var t = document.getElementById('bm-title').value.trim();
+          var u = document.getElementById('bm-url').value.trim();
+          var d = document.getElementById('bm-desc').value.trim();
+          if (!t || !/^https?:\/\//i.test(u)) { alert('请填网站名称，并以 http(s):// 开头填写网址'); return; }
+          state.custom.push({ title: t, url: u, desc: d });
+          state.removed = state.removed.filter(function (x) { return x !== u; });
+          row.insertAdjacentHTML('beforeend', cardHtml({ title: t, url: u, desc: d }, true));
+          var added = row.querySelector('[data-bm-custom="1"][data-bm-url="' + u.replace(/"/g, '\\"') + '"]:last-of-type');
+          [].forEach.call(row.querySelectorAll('[data-bm-custom="1"]'), function (el) {
+            if (el.getAttribute('data-bm-url') === u && !el.__bmBound) { bindCard(el); el.__bmBound = true; }
+          });
+          persist();
+          ['bm-title', 'bm-url', 'bm-desc'].forEach(function (id) { document.getElementById(id).value = ''; });
+          applyFilter();
+        });
+        document.getElementById('bm-only-fav').addEventListener('change', applyFilter);
+        document.getElementById('bm-reset').addEventListener('click', function () {
+          if (!confirm('恢复默认收藏网站？你添加的卡片、收藏和隐藏记录都会清空。')) return;
+          state = { custom: [], favs: [], removed: [] }; persist(); location.reload();
+        });
+        applyFilter();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+    </script>
 
 # ============================================================
 #  导航数据
 # ============================================================
 nav:
-  - name: 我的域名
+  - name: 我的网址
     icon: fa-globe
     links:
       - title: wl.kz.ci
         url: https://wl.kz.ci/
-        desc: 个人总入口主站
-      - title: nas.wl.kz.ci
-        url: https://nas.wl.kz.ci/
-        desc: NAS 入口（飞牛 fnOS）
+        icon: fa-globe
+        desc: 个人总入口主站（Cloudflare）
+      - title: nas.wl.kz.ci · 8443
+        url: https://nas.wl.kz.ci:8443/
+        icon: fa-hdd-o
+        desc: NAS 主入口（8443 https，外网已验证）
+      - title: nas.06516826.xyz
+        url: https://nas.06516826.xyz:8443/
+        icon: fa-lock
+        desc: 飞牛 https 直连（8443）
       - title: wca.kz.ci
         url: https://wca.kz.ci/
-        desc: 备用域名
+        icon: fa-link
+        desc: 备用域名 · 暂未指向本机
       - title: fj.new.tg
         url: https://fj.new.tg/
-        desc: 备用域名
+        icon: fa-link
+        desc: 备用域名 · 暂未指向本机
+      - title: 飞牛 fnOS · 15666
+        url: http://nas.wl.kz.ci:15666/
+        icon: fa-server
+        desc: 映射口 → 5666 面板
+      - title: LitePan · 15211
+        url: http://nas.wl.kz.ci:15211/
+        icon: fa-download
+        desc: 映射口 → 5211 磁力离线
+      - title: T3FAP · 18521
+        url: http://nas.wl.kz.ci:18521/
+        icon: fa-search
+        desc: 映射口 → 8521 网盘搜索
+      - title: Homepage · 13000
+        url: http://nas.wl.kz.ci:13000/
+        icon: fa-dashboard
+        desc: 映射口 → 3000 服务导航
+      - title: 紫微斗数 · 13002
+        url: http://nas.wl.kz.ci:13002/
+        icon: fa-newspaper-o
+        desc: 映射口 → 3002 命盘排盘
+      - title: 飞牛监控 · 18777
+        url: http://nas.wl.kz.ci:18777/
+        icon: fa-tachometer
+        desc: 映射口 → 8777 fnMonitor
 
   - name: NAS 服务
     icon: fa-server
     links:
       - title: 飞牛 fnOS
         url: http://172.22.22.126:5666
-        desc: NAS 本体
+        icon: fa-hdd-o
+        desc: NAS 本体（http）
+      - title: 飞牛 fnOS（https）
+        url: https://172.22.22.126:5667
+        icon: fa-lock
+        desc: NAS 本体（https）
       - title: T3FAP
         url: http://172.22.22.126:8521
+        icon: fa-search
         desc: 网盘搜索转存
       - title: TgtoDrive
         url: http://172.22.22.126:12366
+        icon: fa-archive
         desc: 归档 + STRM
       - title: CloudDrive2
         url: http://172.22.22.126:19798
-        desc: 云盘挂载
+        icon: fa-cloud
+        desc: 云盘挂载（容器）
       - title: LitePan
         url: http://172.22.22.126:5211
+        icon: fa-download
         desc: 磁力离线
       - title: fnMonitor
-        url: http://172.22.22.126:8777
-        desc: NAS 监控
+        url: http://nas.wl.kz.ci:18777/
+        icon: fa-tachometer
+        desc: NAS 硬件监控（外网口 18777，需账号登录）
       - title: HomeAssistant
-        url: https://ha.06516826.xyz:8443/
-        desc: 智能家居
+        url: http://172.22.22.126:8123
+        icon: fa-home
+        desc: 智能家居（HAOS VM）
+      - title: 家庭展板
+        url: http://172.22.22.126:8899
+        icon: fa-desktop
+        desc: Kiosk 中控面板
+      - title: Homepage
+        url: http://172.22.22.126:3000
+        icon: fa-dashboard
+        desc: 服务导航首页
+      - title: 飞牛影视扩展
+        url: http://172.22.22.126:8006/v
+        icon: fa-film
+        desc: 在线资源扩展
+      - title: 紫微斗数
+        url: http://nas.wl.kz.ci:13002/
+        icon: fa-newspaper-o
+        desc: 命盘排盘（外网口 13002）
+      - title: PerkRadar
+        url: http://172.22.22.126:38471
+        icon: fa-rocket
+        desc: 福利雷达
 
-  - name: 仪表盘
+  - name: 飞牛监控
     icon: fa-dashboard
     links:
-      - title: Homarr
-        url: https://dashboard.wl.kz.ci/
-        desc: NAS 仪表盘（待部署，装好即通）
+      - title: 飞牛监控
+        url: http://nas.wl.kz.ci:18777/
+        icon: fa-tachometer
+        desc: 展板同款 fnMonitor · 硬件与容器状态（外网口 18777，需账号登录）
+      - title: 家庭展板
+        url: http://172.22.22.126:8899
+        icon: fa-desktop
+        desc: 客厅中控展板
 
   - name: 收藏网站
     icon: fa-star
     links:
       - title: 少数派
         url: https://sspai.com/
-        logo: https://cdn-static.sspai.com/favicon.ico
+        icon: fa-newspaper-o
         desc: 效率工具与数字生活
       - title: 异次元
         url: https://www.iplaysoft.com/
-        logo: https://www.iplaysoft.com/favicon.ico
+        icon: fa-download
         desc: 软件资源
       - title: 小众软件
         url: https://www.appinn.com/
-        logo: https://www.appinn.com/favicon.ico
+        icon: fa-flask
         desc: 免费实用软件
       - title: 今日热榜
         url: https://tophub.today/
+        icon: fa-fire
         desc: 全网热榜聚合
       - title: 阮一峰的网络日志
         url: https://www.ruanyifeng.com/blog/
+        icon: fa-user
         desc: 科技爱好者周刊
       - title: 张鑫旭
         url: https://www.zhangxinxu.com/
+        icon: fa-camera
         desc: 前端技术博客
       - title: GitHub
         url: https://github.com/
-        logo: https://github.com/fluidicon.png
+        icon: fa-github
         desc: 代码托管平台
       - title: LINUX DO
         url: https://linux.do/
+        icon: fa-university
         desc: 新的理想型社区
 
   - name: 媒体库
     icon: fa-play-circle
     links:
-      - title: 音乐
-        url: https://nas.wl.kz.ci/
-        desc: 待接入 NAS 音乐库
-      - title: 视频
-        url: https://nas.wl.kz.ci/
-        desc: 待接入 NAS 影视库
+      - title: 飞牛音乐
+        url: http://nas.wl.kz.ci:15666/music/
+        icon: fa-music
+        desc: 映射口 → 5666 音乐库（外网可访问）
+      - title: 飞牛视频
+        url: http://nas.wl.kz.ci:15666/v
+        icon: fa-video-camera
+        desc: 映射口 → 5666 影视库（外网可访问）
       - title: 电子书
-        url: https://nas.wl.kz.ci/
-        desc: 待接入 NAS 电子书库
+        url: http://nas.wl.kz.ci:15666/
+        icon: fa-book
+        desc: 飞牛文件 · 电子书库待接入
 
   - name: 热点
     icon: fa-fire
     links:
       - title: 抖音热榜
         url: https://www.douyin.com/hot
+        icon: fa-video-camera
         desc: 抖音热点榜单
       - title: X 热趋势
         url: https://x.com/explore/tabs/trending
+        icon: fa-twitter
         desc: X 热门趋势
       - title: 今日热榜
         url: https://tophub.today/
+        icon: fa-fire
         desc: 全网热榜聚合
