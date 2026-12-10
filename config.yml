@@ -56,7 +56,11 @@ site:
       function favSection() {
         var hs = document.querySelectorAll('h2');
         for (var i = 0; i < hs.length; i++) {
-          if (hs[i].textContent.indexOf('收藏网站') >= 0) return hs[i].parentNode.querySelector('.row');
+          if (hs[i].textContent.indexOf('收藏网站') >= 0) {
+            var el = hs[i].nextElementSibling;
+            while (el && !(el.classList && el.classList.contains('row'))) el = el.nextElementSibling;
+            return el;
+          }
         }
         return null;
       }
@@ -79,13 +83,15 @@ site:
         var fav = el.querySelector('.bm-fav');
         var del = el.querySelector('.bm-del');
         if (!url || !fav || !del) return;
-        fav.addEventListener('click', function () {
+        fav.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
           var i = state.favs.indexOf(url);
           if (i >= 0) { state.favs.splice(i, 1); fav.classList.remove('on'); }
           else { state.favs.push(url); fav.classList.add('on'); }
           persist(); applyFilter();
         });
-        del.addEventListener('click', function () {
+        del.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
           if (!confirm('从收藏网站中移除「' + (el.querySelector('strong') ? el.querySelector('strong').textContent : url) + '」？')) return;
           if (el.getAttribute('data-bm-custom') === '1') {
             state.custom = state.custom.filter(function (x) { return x.url !== url; });
@@ -192,7 +198,7 @@ nav:
         desc: 备用域名 · 暂未指向本机
       - title: 飞牛 fnOS · 15666
         url: http://nas.wl.kz.ci:15666/
-        icon: fa-server
+        icon: fa-database
         desc: 映射口 → 5666 面板
       - title: LitePan · 15211
         url: http://nas.wl.kz.ci:15211/
@@ -216,7 +222,7 @@ nav:
         desc: 映射口 → 8777 fnMonitor
 
   - name: NAS 服务
-    icon: fa-server
+    icon: fa-database
     links:
       - title: 飞牛 fnOS
         url: http://172.22.22.126:5666
