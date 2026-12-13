@@ -227,7 +227,7 @@ nav:
       - title: 拾刻
         url: https://shike.wl.kz.ci:8443/
         icon: fa-clock-o
-        desc: shike 子域名（8443 https）
+        desc: Telegram 自动任务（8443 https）
 
   - name: NAS 服务
     icon: fa-database
