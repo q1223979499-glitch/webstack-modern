@@ -112,29 +112,90 @@
             <script>
             (function () {
                 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-                function loadRadar(bust) {
+                function render(d, updText) {
+                    var feed = document.getElementById('radar-feed');
+                    var upd = document.getElementById('radar-updated');
+                    if (updText && upd) upd.textContent = updText;
+                    var srcs = (d.sources || []).filter(function (s) { return s.items && s.items.length; });
+                    if (!srcs.length) return false;
+                    feed.innerHTML = srcs.map(function (s) {
+                        var lis = s.items.slice(0, 10).map(function (it) {
+                            return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="hot-rank">' + esc(it.rank) + '</span><span class="hot-item-title">' + esc(it.title) + '</span>' + (it.heat ? '<span class="hot-heat">' + esc(it.heat) + '</span>' : '') + '</a></li>';
+                        }).join('');
+                        return '<div class="col-sm-6"><div class="hot-card"><h3>' + esc(s.name) + '</h3><ol class="hot-list">' + lis + '</ol></div></div>';
+                    }).join('');
+                    return true;
+                }
+                function loadSnapshot(bust) {
                     var url = 'data/radar.json' + (bust ? '?t=' + Date.now() : '');
                     return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-                        var feed = document.getElementById('radar-feed');
-                        var upd = document.getElementById('radar-updated');
-                        if (d.updated_at && upd) upd.textContent = '更新于 ' + d.updated_at;
-                        var srcs = (d.sources || []).filter(function (s) { return s.items && s.items.length; });
-                        if (!srcs.length) return; // 无数据时保持“待接入”提示
-                        feed.innerHTML = srcs.map(function (s) {
-                            var lis = s.items.slice(0, 10).map(function (it) {
-                                return '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="hot-rank">' + esc(it.rank) + '</span><span class="hot-item-title">' + esc(it.title) + '</span>' + (it.heat ? '<span class="hot-heat">' + esc(it.heat) + '</span>' : '') + '</a></li>';
-                            }).join('');
-                            return '<div class="col-sm-6"><div class="hot-card"><h3>' + esc(s.name) + '</h3><ol class="hot-list">' + lis + '</ol></div></div>';
-                        }).join('');
+                        render(d, d.updated_at ? '更新于 ' + d.updated_at : '');
                     });
                 }
-                loadRadar(false).catch(function () { /* 读不到数据时保持“待接入”提示 */ });
+                // 点刷新直连雷达站拿实时数据（雷达接口已放行本站跨站访问）；
+                // 雷达连接不稳时重试一次，再不行退回每小时同步的快照。
+                var RADAR = 'https://radar.06516826.xyz:8443';
+                var LABELS = {ai:'AI 额度',cloud:'云服务',vps:'VPS/主机',domain:'域名/建站',opensource:'开源软件',software:'软件授权',dev:'开发/工程',design:'设计/素材',security:'安全/网络',hardware:'硬件/数码',media:'影音会员',game:'游戏',carpool:'拼车/合租',trade:'二手/交易',finance:'经济/商业',stock:'股票/市场',tech:'科技动态',news:'综合资讯',goods:'实物/优惠',lottery:'抽奖/抽选',offline:'实物福利',invite:'邀请码',edu:'教育/考试',pan:'网盘资源',course:'网课/教程',other:'其它'};
+                function fmtTime(iso) {
+                    var dt = new Date(iso);
+                    if (isNaN(dt)) return '';
+                    function p(n) { return (n < 10 ? '0' : '') + n; }
+                    return p(dt.getMonth() + 1) + '-' + p(dt.getDate()) + ' ' + p(dt.getHours()) + ':' + p(dt.getMinutes());
+                }
+                function toItem(it, withTime) {
+                    var cat = LABELS[it.category] || it.category || '';
+                    var heat = cat;
+                    if (withTime) {
+                        var t = fmtTime(it.published_at || it.first_seen_at || '');
+                        heat = cat && t ? cat + ' · ' + t : (cat || t);
+                    }
+                    return { title: (it.title || '').trim(), heat: heat, url: it.url || '' };
+                }
+                function fetchJson(url) {
+                    return fetch(url).then(function (r) {
+                        if (!r.ok) throw new Error(r.status);
+                        return r.json();
+                    });
+                }
+                function loadLiveOnce() {
+                    var digestP = fetchJson(RADAR + '/api/digests').then(function (d) {
+                        var daily = (d.digests || []).filter(function (x) { return x.kind === 'daily'; })[0] || (d.digests || [])[0];
+                        if (!daily) return [];
+                        var ids = JSON.parse(daily.item_ids || '[]').slice(0, 10);
+                        return Promise.all(ids.map(function (id) {
+                            return fetchJson(RADAR + '/api/items/' + id).catch(function () { return null; });
+                        })).then(function (items) {
+                            return items.filter(Boolean).map(function (it) { return toItem(it, false); })
+                                .filter(function (it) { return it.title && it.url; });
+                        });
+                    });
+                    var latestP = fetchJson(RADAR + '/api/items?limit=10&sort=newest').then(function (d) {
+                        return (d.items || []).map(function (it) { return toItem(it, true); })
+                            .filter(function (it) { return it.title && it.url; });
+                    });
+                    return Promise.all([digestP, latestP]).then(function (res) {
+                        var sources = [];
+                        if (res[0].length) sources.push({ name: '今日精选', items: res[0].map(function (it, i) { it.rank = i + 1; return it; }) });
+                        if (res[1].length) sources.push({ name: '最新收录', items: res[1].map(function (it, i) { it.rank = i + 1; return it; }) });
+                        if (!sources.length) throw new Error('empty');
+                        var now = new Date();
+                        function p(n) { return (n < 10 ? '0' : '') + n; }
+                        var stamp = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate()) + ' ' + p(now.getHours()) + ':' + p(now.getMinutes());
+                        render({ sources: sources }, '实时更新于 ' + stamp);
+                    });
+                }
+                function loadLive() {
+                    return loadLiveOnce().catch(function () {
+                        return new Promise(function (res) { setTimeout(res, 1500); }).then(loadLiveOnce);
+                    });
+                }
+                loadSnapshot(false).catch(function () { /* 读不到数据时保持“待接入”提示 */ });
                 var btn = document.getElementById('radar-refresh');
                 if (btn) btn.addEventListener('click', function () {
                     var old = btn.innerHTML;
                     btn.disabled = true;
                     btn.innerHTML = '&#8635; 刷新中…';
-                    loadRadar(true).catch(function () {}).then(function () {
+                    loadLive().catch(function () { return loadSnapshot(true); }).catch(function () {}).then(function () {
                         btn.disabled = false;
                         btn.innerHTML = old;
                     });
