@@ -199,15 +199,15 @@ nav:
       - title: wlu.us.ci
         url: https://wlu.us.ci/
         icon: fa-link
-        desc: DNSHE 免费域名 · 待接入 Cloudflare
+        desc: DNSHE 免费域名 · 导航站备用入口
       - title: waca.us.ci
         url: https://waca.us.ci/
         icon: fa-link
-        desc: DNSHE 免费域名 · 待接入 Cloudflare
+        desc: DNSHE 免费域名 · 导航站备用入口
       - title: wlca.us.ci
         url: https://wlca.us.ci/
         icon: fa-link
-        desc: DNSHE 免费域名 · 待接入 Cloudflare
+        desc: DNSHE 免费域名 · 导航站备用入口
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
