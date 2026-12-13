@@ -196,6 +196,18 @@ nav:
         url: https://fj.new.tg/
         icon: fa-link
         desc: 备用域名 · 暂未指向本机
+      - title: wlu.us.ci
+        url: https://wlu.us.ci/
+        icon: fa-link
+        desc: DNSHE 免费域名 · 待接入 Cloudflare
+      - title: waca.us.ci
+        url: https://waca.us.ci/
+        icon: fa-link
+        desc: DNSHE 免费域名 · 待接入 Cloudflare
+      - title: wlca.us.ci
+        url: https://wlca.us.ci/
+        icon: fa-link
+        desc: DNSHE 免费域名 · 待接入 Cloudflare
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
