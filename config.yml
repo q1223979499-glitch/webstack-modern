@@ -208,6 +208,10 @@ nav:
         url: https://wlca.us.ci/
         icon: fa-link
         desc: DNSHE 免费域名 · 导航站备用入口
+      - title: wlu.dpdns.org
+        url: https://wlu.dpdns.org/
+        icon: fa-link
+        desc: DigitalPlat 免费域名 · 导航站备用入口
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
