@@ -220,6 +220,14 @@ nav:
         url: http://nas.wl.kz.ci:18777/
         icon: fa-tachometer
         desc: 映射口 → 8777 fnMonitor
+      - title: 闲鱼监控
+        url: https://goofish.wl.kz.ci:8443/
+        icon: fa-eye
+        desc: 闲鱼商品监控（8443 https，需登录）
+      - title: 拾刻
+        url: https://shike.wl.kz.ci:8443/
+        icon: fa-clock-o
+        desc: shike 子域名（8443 https）
 
   - name: NAS 服务
     icon: fa-database
