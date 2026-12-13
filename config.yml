@@ -216,6 +216,14 @@ nav:
         url: https://waca.bbroot.com/
         icon: fa-link
         desc: DNSHE 免费域名 · 导航站备用入口
+      - title: wlu.wwxx.uk
+        url: https://wlu.wwxx.uk/
+        icon: fa-link
+        desc: wwxx 免费域名 · 导航站备用入口
+      - title: wlca.wwxx.uk
+        url: https://wlca.wwxx.uk/
+        icon: fa-link
+        desc: wwxx 免费域名 · 导航站备用入口
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
