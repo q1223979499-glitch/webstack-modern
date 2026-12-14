@@ -77,62 +77,32 @@
         },
         {
           "rank": 2,
-          "title": "세로 인증",
-          "heat": "",
-          "url": "https://x.com/search?q=%EC%84%B8%EB%A1%9C+%EC%9D%B8%EC%A6%9D"
-        },
-        {
-          "rank": 3,
           "title": "#薬屋のひとりごと",
           "heat": "67.7K posts",
           "url": "https://x.com/search?q=%23%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8"
         },
         {
-          "rank": 4,
-          "title": "싸이코패스",
-          "heat": "",
-          "url": "https://x.com/search?q=%EC%8B%B8%EC%9D%B4%EC%BD%94%ED%8C%A8%EC%8A%A4"
-        },
-        {
-          "rank": 5,
+          "rank": 3,
           "title": "#タイムレスマン",
           "heat": "30.8K posts",
           "url": "https://x.com/search?q=%23%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AC%E3%82%B9%E3%83%9E%E3%83%B3"
         },
         {
-          "rank": 6,
-          "title": "증거 타래",
-          "heat": "",
-          "url": "https://x.com/search?q=%EC%A6%9D%EA%B1%B0+%ED%83%80%EB%9E%98"
-        },
-        {
-          "rank": 7,
+          "rank": 4,
           "title": "#ABCZANNG",
           "heat": "15.1K posts",
           "url": "https://x.com/search?q=%23ABCZANNG"
         },
         {
-          "rank": 8,
-          "title": "AAA 레드카펫",
-          "heat": "",
-          "url": "https://x.com/search?q=AAA+%EB%A0%88%EB%93%9C%EC%B9%B4%ED%8E%AB"
-        },
-        {
-          "rank": 9,
+          "rank": 5,
           "title": "#ドラマ溺愛",
           "heat": "",
           "url": "https://x.com/search?q=%23%E3%83%89%E3%83%A9%E3%83%9E%E6%BA%BA%E6%84%9B"
-        },
-        {
-          "rank": 10,
-          "title": "수많은 아이돌",
-          "heat": "",
-          "url": "https://x.com/search?q=%EC%88%98%EB%A7%8E%EC%9D%80+%EC%95%84%EC%9D%B4%EB%8F%8C"
         }
       ],
       "name": "X",
-      "updated_at": "2026-12-14 05:55"
+      "updated_at": "2026-12-14 11:55"
     }
   ],
-  "updated_at": "2026-12-14 05:55"
+  "updated_at": "2026-12-14 11:55"
 }
