@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16 03:26",
+  "updated_at": "2026-12-16 04:26",
   "sources": [
     {
       "name": "今日精选",
-      "updated_at": "2026-12-16 03:26",
+      "updated_at": "2026-12-16 04:26",
       "items": [
         {
           "rank": 1,
@@ -69,67 +69,67 @@
     },
     {
       "name": "最新收录",
-      "updated_at": "2026-12-16 03:26",
+      "updated_at": "2026-12-16 04:26",
       "items": [
         {
           "rank": 1,
+          "title": "30求帮过gemini学生认证",
+          "heat": "AI 额度 · 12-16 04:21",
+          "url": "https://www.nodeseek.com/post-1132857-1"
+        },
+        {
+          "rank": 2,
+          "title": "科学与健康丨首个国家级低温心脑血管健康风险提示发布",
+          "heat": "综合资讯 · 12-16 04:07",
+          "url": "https://news.cctv.com/2026/12/16/ARTIBtMU64Yi2nIbQd7uuyGP261215.shtml"
+        },
+        {
+          "rank": 3,
+          "title": "隔壁ns服务器炸了吗",
+          "heat": "其它 · 12-16 03:55",
+          "url": "https://www.deepflood.com/post-39521-1"
+        },
+        {
+          "rank": 4,
+          "title": "'Overwhelmingly Positive' surreal puzzle game OneShot is now 60% off on Steam",
+          "heat": "游戏 · 12-16 03:47",
+          "url": "https://gg.deals/deal/overwhelmingly-positive-surreal-puzzle-game-oneshot-is-now-60-off-on-steam"
+        },
+        {
+          "rank": 5,
+          "title": "收joysol洛杉矶A ECS 八折款",
+          "heat": "其它 · 12-16 03:46",
+          "url": "https://www.nodeseek.com/post-1132851-1"
+        },
+        {
+          "rank": 6,
+          "title": "【出】Centrixnodes 0.64 刀，已升10G口，有ipv6",
+          "heat": "其它 · 12-16 03:44",
+          "url": "https://www.nodeseek.com/post-1132850-1"
+        },
+        {
+          "rank": 7,
+          "title": "刷B站看到个让6.3 astra 根据图片反推出实际拍摄位置的视频 测试了一下确实🐂",
+          "heat": "AI 额度 · 12-16 03:35",
+          "url": "https://linux.do/t/topic/3368696"
+        },
+        {
+          "rank": 8,
+          "title": "《Magic Madness VR》将转付费，现在还能直接免费入库",
+          "heat": "游戏 · 12-16 03:30",
+          "url": "https://keylol.com/t1058214-1-1"
+        },
+        {
+          "rank": 9,
           "title": "GPT重置了！",
           "heat": "AI 额度 · 12-16 03:21",
           "url": "https://linux.do/t/topic/3368681"
         },
         {
-          "rank": 2,
+          "rank": 10,
           "title": "DS1024水平怎么样了？",
           "heat": "AI 额度 · 12-16 03:18",
           "url": "https://linux.do/t/topic/3368676"
-        },
-        {
-          "rank": 3,
-          "title": "长期出ChatGPT单席位10美金续费左右的空间非盈利",
-          "heat": "拼车/合租 · 12-16 03:08",
-          "url": "https://www.nodeseek.com/post-1132837-1"
-        },
-        {
-          "rank": 4,
-          "title": "500出20X ultra 30tb",
-          "heat": "其它 · 12-16 03:06",
-          "url": "https://www.nodeseek.com/post-1132835-1"
-        },
-        {
-          "rank": 5,
-          "title": "玻尔科学空间有鸡蛋领",
-          "heat": "其它 · 12-16 03:06",
-          "url": "https://linux.do/t/topic/3368661"
-        },
-        {
-          "rank": 6,
-          "title": "【出】Lazycat 懒猫云Pavlov美国家宽大杯 永久免费档 续费0 ¥200包push",
-          "heat": "VPS/主机 · 12-16 03:05",
-          "url": "https://www.nodeseek.com/post-1132834-1"
-        },
-        {
-          "rank": 7,
-          "title": "Steam's Vampire Survivors 5th Anniversary Crossover Celebration unlocks a bunch of bundle savings!",
-          "heat": "游戏 · 12-16 02:59",
-          "url": "https://gg.deals/deal/steams-vampire-survivors-5th-anniversary-crossover-content-celebration-unlocks-savings-on-a-bunch-of-bundles"
-        },
-        {
-          "rank": 8,
-          "title": "试了两天 Pickle，能直接语音通话+带浏览器干活的 AI 助理，放个邀请链接",
-          "heat": "AI 额度 · 12-16 02:53",
-          "url": "https://www.nodeseek.com/post-1132828-1"
-        },
-        {
-          "rank": 9,
-          "title": "【出】JoySolData 香港优化C-TCS 1H1G",
-          "heat": "其它 · 12-16 02:52",
-          "url": "https://www.nodeseek.com/post-1132826-1"
-        },
-        {
-          "rank": 10,
-          "title": "深夜兴奋得不行，Kling 4.5发布了，简直要引爆未来AI3D模型的发展了",
-          "heat": "AI 额度 · 12-16 02:51",
-          "url": "https://linux.do/t/topic/3368643"
         }
       ]
     }
