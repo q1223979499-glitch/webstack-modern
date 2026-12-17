@@ -2,6 +2,13 @@
 // Password comes from the Pages secret SITE_PASSWORD, never hardcoded here.
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.hostname === 'wlu.loc.cc' && url.pathname === '/') {
+      return new Response('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>wlu.loc.cc</title></head><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>wlu.loc.cc</h1><p>个人导航站备用入口</p><p><a href="https://wl.kz.ci/">进入导航站</a></p></main></body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
     const password = env.SITE_PASSWORD;
     if (!password) {
       return new Response('Service not configured', { status: 503 });
