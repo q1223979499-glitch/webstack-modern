@@ -228,6 +228,10 @@ nav:
         url: https://fnys.wwxx.uk/
         icon: fa-link
         desc: wwxx 免费域名 · 导航站备用入口
+      - title: wlu.loc.cc
+        url: https://wlu.loc.cc/
+        icon: fa-link
+        desc: Yunamo 终身免费域名 · 公开落地页
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
