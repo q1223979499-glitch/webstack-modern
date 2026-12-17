@@ -224,10 +224,10 @@ nav:
         url: https://wlca.wwxx.uk/
         icon: fa-link
         desc: wwxx 免费域名 · 导航站备用入口
-     - title: fnys.wwxx.uk
-       url: https://fnys.wwxx.uk/
-       icon: fa-link
-       desc: wwxx 免费域名 · 导航站备用入口
+      - title: fnys.wwxx.uk
+        url: https://fnys.wwxx.uk/
+        icon: fa-link
+        desc: wwxx 免费域名 · 导航站备用入口
       - title: 飞牛 fnOS
         url: http://nas.wl.kz.ci:15666/
         icon: fa-database
