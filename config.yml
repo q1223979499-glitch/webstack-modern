@@ -380,10 +380,10 @@ nav:
         url: http://nas.wl.kz.ci:15666/v
         icon: fa-video-camera
         desc: 映射口 → 5666 影视库（外网可访问）
-      - title: 电子书
-        url: http://nas.wl.kz.ci:15666/
+      - title: 二毛图书
+        url: https://ermao.06516826.xyz:8443/
         icon: fa-book
-        desc: 飞牛文件 · 电子书库待接入
+        desc: 小说站（8443 https，需登录）
 
   - name: 热点
     icon: fa-fire
