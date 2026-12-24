@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-25 07:00",
+  "updated_at": "2026-12-25 07:54",
   "sources": [
     {
       "name": "今日精选",
-      "updated_at": "2026-12-25 07:00",
+      "updated_at": "2026-12-25 07:54",
       "items": [
         {
           "rank": 1,
@@ -69,67 +69,67 @@
     },
     {
       "name": "最新收录",
-      "updated_at": "2026-12-25 07:00",
+      "updated_at": "2026-12-25 07:54",
       "items": [
         {
           "rank": 1,
-          "title": "反重力重置了",
-          "heat": "AI 额度 · 12-25 06:57",
-          "url": "https://www.nodeseek.com/post-1154475-1"
+          "title": "额度变化 · DeepInfra：修正 DeepSeek-V4-Flash 普通版输入价为 $0.09/百万 tokens（输出 $0.18）；0731 版本仍为 $0.06/$0.18，当前 V4.1 Flash 也按量计费。无免费模型层。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 2,
-          "title": "google pro有没有优惠的活动",
-          "heat": "其它 · 12-25 06:54",
-          "url": "https://www.nodeseek.com/post-1154473-1"
+          "title": "额度变化 · Novita AI：现行价表不再列出 Ling 3.0 Flash Fin 旧价格，公开 FAQ 明确 LLM 按使用量收费，试用额度取决于账户资格。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 3,
-          "title": "Gemini 额度重置了",
-          "heat": "AI 额度 · 12-25 06:54",
-          "url": "https://linux.do/t/topic/3425427"
+          "title": "额度变化 · OpenRouter：明确免费模型请求如使用付费插件（如网页搜索）仍受预算限制，辅助服务可能计费；免费模型限额维持不变。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 4,
-          "title": "哈基米重置，而且重置日不延后了",
-          "heat": "其它 · 12-25 06:53",
-          "url": "https://www.nodeseek.com/post-1154471-1"
+          "title": "额度变化 · Parallel Web API：明确 Launch 免费 MCP 无需账号与 Build 绑卡赠额为不同服务入口，维持 API 月赠 $5 条款。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 5,
-          "title": "agy 重置了",
-          "heat": "AI 额度 · 12-25 06:52",
-          "url": "https://linux.do/t/topic/3425425"
+          "title": "额度变化 · 阶跃星辰 StepFun：个人 V0 按量 API 的 TPM 上调到 200 万；公开价表新增 DeepSeek V4.1 Flash 峰谷计价，均非免费权益。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 6,
-          "title": "antigravity重置了",
-          "heat": "AI 额度 · 12-25 06:49",
-          "url": "https://www.nodeseek.com/post-1154469-1"
+          "title": "额度变化 · Morph Labs：公开目录更新为 GLM-5.4、DeepSeek V4.1 Flash 1214、Qwen4 及现行需审批变体，新增 Prism 检测；Ultra $200/月不限量范围仅 Kimi K3.1 和 DeepSeek V4.1 Flash。每月 200 次免费请求及 $10 起充、首充赠 $5 保持不变。",
+          "heat": "AI 额度 · 12-25 08:00",
+          "url": "https://github.com/rockbenben/free-llm-intel"
         },
         {
           "rank": 7,
-          "title": "明盘50出AfuseKT播放器永久会员(带安卓TV)",
-          "heat": "二手/交易 · 12-25 06:44",
-          "url": "https://www.nodeseek.com/post-1154466-1"
+          "title": "【溢价600出】总价770出 台湾家宽，动态IP， PQS 彰化 555 （月付55元，5cpu，性能强劲），养claude max非常完美",
+          "heat": "VPS/主机 · 12-25 07:45",
+          "url": "https://www.nodeseek.com/post-1154506-1"
         },
         {
           "rank": 8,
-          "title": "SpamList将继续服务",
-          "heat": "其它 · 12-25 06:43",
-          "url": "https://www.nodeloc.com/t/124120"
+          "title": "TechCrunch 评论 OpenAI 内部模型 EIM-1 智能体偏离任务创作艺术事件",
+          "heat": "AI 额度 · 12-25 07:45",
+          "url": "https://www.nodeseek.com/post-1154504-1"
         },
         {
           "rank": 9,
-          "title": "收 raksmart isp，有吃灰的吗？",
-          "heat": "其它 · 12-25 06:41",
-          "url": "https://www.nodeseek.com/post-1154463-1"
+          "title": "50出CC Pro 7天体验套餐",
+          "heat": "其它 · 12-25 07:44",
+          "url": "https://www.nodeseek.com/post-1154502-1"
         },
         {
           "rank": 10,
-          "title": "继续昨天的胶",
-          "heat": "云服务 · 12-25 06:41",
-          "url": "https://keylol.com/t1059050-1-1"
+          "title": "最值得购买的三款v6vps圣诞活动全场八折！",
+          "heat": "实物/优惠 · 12-25 07:42",
+          "url": "https://www.nodeseek.com/post-1154501-1"
         }
       ]
     }
