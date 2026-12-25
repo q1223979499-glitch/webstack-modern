@@ -267,6 +267,25 @@ def merge_round_robin(per_region):
     return merged
 
 
+def fetch_trendingsoup(code, limit=PER_REGION):
+    """直抓 trendingsoup 某国 X 趋势页（jp/kr），锚文本即话题名。失败返回空，调用方回退 Parallel。"""
+    import html as _html
+    req = urllib.request.Request(f"https://www.trendingsoup.com/xtrends/{code}",
+                                 headers={"User-Agent": "Mozilla/5.0 muse-hot-x-actions/1"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8", errors="replace")
+    items, seen = [], set()
+    for m in re.finditer(r'<a[^>]+href="(https://x\.com/search\?[^"]+)"[^>]*>(.*?)</a>', page, re.S):
+        title = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+        if not title or title.lower() in seen:
+            continue
+        seen.add(title.lower())
+        items.append({"title": title, "heat": "", "url": _html.unescape(m.group(1))})
+        if len(items) >= limit:
+            break
+    return items
+
+
 def fetch_cn_topics(limit=MAX_ITEMS):
     """X中文区热搜：直抓 xbluev 中文 X 话题榜（按热度排名，含浏览量）。
     标题是关键词簇（如「算力：AI、小时、一半」），链接跳 X 搜主词。失败返回空，调用方回退 Parallel 中文路。"""
@@ -295,18 +314,39 @@ def fetch_cn_topics(limit=MAX_ITEMS):
 
 
 def main():
+    # 左块 X 热榜：日/韩直抓 trendingsoup（稳），中文取 xbluev 中文话题主词，三地轮流拼 10 条；
+    # 直抓不足 3 条时回退 Parallel 搜索路。右块 X中文区用 xbluev 全簇标题（见下）。
     per_region = []
-    for tag, region in zip(["jp", "kr", "cn"], REGIONS):
+    for code, region in zip(["jp", "kr"], REGIONS[:2]):
         try:
-            results = fetch_region(region, tag)
-            items = parse_region_results(results, MAX_ITEMS if region["name"] == "中文" else PER_REGION)
-            if region["name"] == "中文":
-                items = [it for it in items if is_chinese(it["title"])]
+            items = fetch_trendingsoup(code)
         except Exception as e:
-            print(f"{region['name']}路失败：{e}")
+            print(f"{region['name']}路直抓失败：{e}")
             items = []
+        if len(items) < 3:
+            try:
+                items = parse_region_results(fetch_region(region, code))
+            except Exception as e:
+                print(f"{region['name']}路 Parallel 回退失败：{e}")
         print(f"{region['name']}路抓到 {len(items)} 条")
         per_region.append(items)
+    try:
+        cn_full = fetch_cn_topics()
+    except Exception as e:
+        print(f"X中文区直抓失败：{e}")
+        cn_full = []
+    cn_short = []
+    for it in cn_full[:PER_REGION]:
+        main_kw = re.split(r"[：:]", it["title"])[0].strip()
+        cn_short.append({"title": main_kw, "heat": it.get("heat", ""), "url": it["url"]})
+    if len(cn_short) < 3:
+        try:
+            alt = parse_region_results(fetch_region(REGIONS[2], "cn"), MAX_ITEMS)
+            cn_short = [it for it in alt if is_chinese(it["title"])][:PER_REGION]
+        except Exception as e:
+            print(f"中文路 Parallel 回退失败：{e}")
+    print(f"中文路抓到 {len(cn_short)} 条")
+    per_region.append(cn_short)
 
     items = merge_round_robin(per_region)
     if len(items) < MIN_ITEMS:
@@ -324,15 +364,8 @@ def main():
                 for i, it in enumerate(items[:MAX_ITEMS])
             ]
             src["updated_at"] = now
-    try:
-        cn_items = fetch_cn_topics()
-        print(f"X中文区（xbluev）抓到 {len(cn_items)} 条")
-    except Exception as e:
-        print(f"X中文区直抓失败：{e}")
-        cn_items = []
-    if len(cn_items) < 3:
-        cn_items = per_region[2][:MAX_ITEMS]
-        print(f"X中文区回退 Parallel 中文路 {len(cn_items)} 条")
+    cn_items = cn_full
+    print(f"X中文区（xbluev）抓到 {len(cn_items)} 条")
     if len(cn_items) >= 3:
         cn_src = next((s for s in data.get("sources", []) if s.get("name") == "X中文区"), None)
         if cn_src is None:
