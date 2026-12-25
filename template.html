@@ -81,10 +81,10 @@
                 </ul>
             </nav>
 {{sections}}
-            <!-- 今日热点：读 data/hot.json 渲染，数据由 Muse 定期更新 -->
+            <!-- 今日热点：读 data/hot.json 渲染；收藏来自只读连接器，热搜由 Actions 定时抓取 -->
             <h2 class="hot-title"><i class="fa fa-fire"></i>今日热点<span class="hot-updated" id="hot-updated"></span></h2>
             <div class="row hot-feed" id="hot-feed">
-                <div class="col-sm-12"><p class="hot-empty">热点数据待接入，Muse 定期更新后这里会显示抖音、X 的热榜。</p></div>
+                <div class="col-sm-12"><p class="hot-empty">热点数据待接入，更新后这里会显示抖音收藏、抖音热搜和 X 热榜。</p></div>
             </div>
             <script>
             (function () {
@@ -245,7 +245,7 @@
             public_vars.$mainMenu.add(public_vars.$sidebarProfile).toggleClass('mobile-is-visible');
             ps_destroy();
             $("html, body").animate({
-                scrollTop: $(document.getElementById($(this).attr("href").slice(1))).offset().top - 70
+                scrollTop: $(document.getElementById($(this).attr("href")).slice(1))).offset().top - 70
             }, {
                 duration: 500,
                 easing: "swing"
