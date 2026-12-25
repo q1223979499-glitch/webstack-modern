@@ -2,7 +2,7 @@
 """GitHub Actions 定时更新 data/hot.json 里的 X 热榜（只中日韩三地，2026-12-25 从 Muse 定时任务迁来，零额度）。
 
 流程：Parallel 分别搜日本、韩国、中文三路 X 热榜 -> 各路解析 -> 按三地轮流拼成前 10 条
--> 写回 data/hot.json（只动 X 这一路；抖音那路写回前先读线上 raw、以线上为准同步，
+-> 写回 data/hot.json（只动 X 与 X中文区两路；抖音收藏/热搜两路写回前先读线上 raw、以线上为准同步，
 防本地漂移清空线上抖音，事例 9 长效 guard，2026-12-13 老大定）-> 打印结果。
 调用：python3 update-hot-x.py
 退出码 0=已更新，1=没抓到足够数据（旧文件不动），2=运行出错。
@@ -169,7 +169,7 @@ def fetch_region(region, tag):
     return inner.get("results", [])
 
 
-def parse_endless(text):
+def parse_endless(text, limit=PER_REGION):
     """通用编号列表格式：1. [标题](x.com/search?q=...), 52.6K posts"""
     items = []
     for m in re.finditer(
@@ -182,12 +182,12 @@ def parse_endless(text):
             "url": f"https://x.com/search?{q}",
             "heat": f"{posts} posts" if posts else "",
         })
-        if len(items) >= PER_REGION:
+        if len(items) >= limit:
             break
     return items
 
 
-def parse_xholic(text):
+def parse_xholic(text, limit=PER_REGION):
     """xholic.ai 格式：1. [\\#标题 (search on X, opens in a new tab)](x.com/search?q=...)"""
     items = []
     for m in re.finditer(
@@ -200,12 +200,12 @@ def parse_xholic(text):
         if not title:
             continue
         items.append({"title": title, "url": f"https://x.com/search?{q}", "heat": ""})
-        if len(items) >= PER_REGION:
+        if len(items) >= limit:
             break
     return items
 
 
-def parse_table(text):
+def parse_table(text, limit=PER_REGION):
     """dataxapi 表格格式：1 | #话题 | NEW（或 ▲ 2 / ▼ 1）"""
     from urllib.parse import quote
     items = []
@@ -218,7 +218,7 @@ def parse_table(text):
             "url": f"https://x.com/search?q={quote(title)}",
             "heat": "",
         })
-        if len(items) >= PER_REGION:
+        if len(items) >= limit:
             break
     return items
 
@@ -230,16 +230,16 @@ def is_chinese(title):
     return has_hanzi and not has_kana
 
 
-def parse_region_results(results):
+def parse_region_results(results, limit=PER_REGION):
     """从一路搜索结果里解析榜单：先试通用格式，再试 xholic 格式，最后试表格格式。"""
     items = []
     for res in results:
         blobs = "\n".join(res.get("excerpts", []))
-        items = parse_endless(blobs)
+        items = parse_endless(blobs, limit)
         if not items:
-            items = parse_xholic(blobs)
+            items = parse_xholic(blobs, limit)
         if not items:
-            items = parse_table(blobs)
+            items = parse_table(blobs, limit)
         if items:
             break
     return items
@@ -267,12 +267,39 @@ def merge_round_robin(per_region):
     return merged
 
 
+def fetch_cn_topics(limit=MAX_ITEMS):
+    """X中文区热搜：直抓 xbluev 中文 X 话题榜（按热度排名，含浏览量）。
+    标题是关键词簇（如「算力：AI、小时、一半」），链接跳 X 搜主词。失败返回空，调用方回退 Parallel 中文路。"""
+    from urllib.parse import quote
+    req = urllib.request.Request("https://xbluev.com/en/trends",
+                                 headers={"User-Agent": "Mozilla/5.0 muse-hot-x-actions/1"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        page = r.read().decode("utf-8", errors="replace")
+    import html as _html
+    items, seen = [], set()
+    for m in re.finditer(r'href="/en/trends/\d+"[^>]*>(.*?)</a>', page, re.S):
+        t = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1)))).strip()
+        mm = re.match(r"^(\d+)\s+(.+?)\s+([\d.]+[KM]?) views", t)
+        if not mm:
+            continue
+        title = mm.group(2).strip()
+        if title in seen:
+            continue
+        seen.add(title)
+        main_kw = re.split(r"[：:]", title)[0].strip()
+        items.append({"title": title, "heat": f"{mm.group(3)} views",
+                      "url": f"https://x.com/search?q={quote(main_kw)}&src=trend_click&vertical=trends"})
+        if len(items) >= limit:
+            break
+    return items
+
+
 def main():
     per_region = []
     for tag, region in zip(["jp", "kr", "cn"], REGIONS):
         try:
             results = fetch_region(region, tag)
-            items = parse_region_results(results)
+            items = parse_region_results(results, MAX_ITEMS if region["name"] == "中文" else PER_REGION)
             if region["name"] == "中文":
                 items = [it for it in items if is_chinese(it["title"])]
         except Exception as e:
@@ -288,8 +315,8 @@ def main():
 
     now = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
     data = json.loads(HOT_JSON.read_text(encoding="utf-8"))
-    sync_source_from_online(data, "抖音收藏")
-    sync_source_from_online(data, "抖音热搜")
+    for _n in ("抖音收藏", "抖音热搜", "抖音"):
+        sync_source_from_online(data, _n)
     for src in data.get("sources", []):
         if src.get("name") == "X":
             src["items"] = [
@@ -297,6 +324,28 @@ def main():
                 for i, it in enumerate(items[:MAX_ITEMS])
             ]
             src["updated_at"] = now
+    try:
+        cn_items = fetch_cn_topics()
+        print(f"X中文区（xbluev）抓到 {len(cn_items)} 条")
+    except Exception as e:
+        print(f"X中文区直抓失败：{e}")
+        cn_items = []
+    if len(cn_items) < 3:
+        cn_items = per_region[2][:MAX_ITEMS]
+        print(f"X中文区回退 Parallel 中文路 {len(cn_items)} 条")
+    if len(cn_items) >= 3:
+        cn_src = next((s for s in data.get("sources", []) if s.get("name") == "X中文区"), None)
+        if cn_src is None:
+            cn_src = {"name": "X中文区", "items": [], "updated_at": now}
+            data.setdefault("sources", []).append(cn_src)
+        cn_src["items"] = [
+            {"rank": i + 1, "title": it["title"], "heat": it.get("heat", ""), "url": it["url"]}
+            for i, it in enumerate(cn_items)
+        ]
+        cn_src["updated_at"] = now
+        print(f"X中文区段已更新 {len(cn_items)} 条")
+    else:
+        print(f"中文路只有 {len(cn_items)} 条，X中文区段保留旧数据不动")
     data["updated_at"] = now
     HOT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"已更新 {len(items)} 条 X 热榜（中日韩），更新于 {now}")
