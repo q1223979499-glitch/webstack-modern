@@ -1,5 +1,5 @@
 {
-  "note": "热点数据由 Muse 定期刮抖音/X 热榜写入本文件，页面读它渲染；为空时页面显示待接入。",
+  "note": "热点数据：抖音收藏由小豆只读连接器更新；抖音热搜、X 热榜由 Actions 脚本定时抓取；页面读它渲染，为空时显示待接入。",
   "sources": [
     {
       "items": [
@@ -64,8 +64,74 @@
           "url": "https://www.douyin.com/search/%E7%94%B5%E8%A7%86%E4%B8%8A%E8%A3%85%E8%BD%AF%E4%BB%B6%E7%9A%84%E5%A4%A9%E5%8C%A9%E4%BA%86%EF%BC%8C%E6%89%8B%E6%9C%BA%E7%82%B9%E4%B8%A4%E4%B8%8B%E5%B0%B1%E8%A3%85%E5%A5%BD"
         }
       ],
-      "name": "抖音",
+      "name": "抖音收藏",
       "updated_at": "2026-12-09 13:57"
+    },
+    {
+      "items": [
+        {
+          "rank": 1,
+          "title": "小奶酪甜品节爽吃测评",
+          "heat": "1213.5万热度",
+          "url": "https://www.douyin.com/hot/7722826373736420648"
+        },
+        {
+          "rank": 2,
+          "title": "鸣潮二创已经卷到做电影了",
+          "heat": "1211.2万热度",
+          "url": "https://www.douyin.com/hot/7722866744828089641"
+        },
+        {
+          "rank": 3,
+          "title": "全国城市更新项目近4.8万个",
+          "heat": "1107.6万热度",
+          "url": "https://www.douyin.com/hot/7722849903261275428"
+        },
+        {
+          "rank": 4,
+          "title": "北民大四学生回应高速救火",
+          "heat": "1088.5万热度",
+          "url": "https://www.douyin.com/hot/7722875257778132278"
+        },
+        {
+          "rank": 5,
+          "title": "全网都在找豆包做年度总结",
+          "heat": "1032.7万热度",
+          "url": "https://www.douyin.com/hot/7720135054173345062"
+        },
+        {
+          "rank": 6,
+          "title": "查看你的抖音2026年度回忆",
+          "heat": "1031.6万热度",
+          "url": "https://www.douyin.com/hot/7723088028361151782"
+        },
+        {
+          "rank": 7,
+          "title": "一颗赤子心去看更大的世界",
+          "heat": "915.9万热度",
+          "url": "https://www.douyin.com/hot/7722793571875198223"
+        },
+        {
+          "rank": 8,
+          "title": "我的年度美味结算画面",
+          "heat": "896.4万热度",
+          "url": "https://www.douyin.com/hot/7716198218538816778"
+        },
+        {
+          "rank": 9,
+          "title": "燕云十六声二周年开启",
+          "heat": "886万热度",
+          "url": "https://www.douyin.com/hot/7709523476854183227"
+        },
+        {
+          "rank": 10,
+          "title": "用一篇长文回顾我的2026",
+          "heat": "857.8万热度",
+          "url": "https://www.douyin.com/hot/7721551425213453602"
+        }
+      ],
+      "name": "抖音热搜",
+      "updated_at": "2026-12-25 15:16"
     },
     {
       "items": [
@@ -134,5 +200,5 @@
       "updated_at": "2026-12-25 08:08"
     }
   ],
-  "updated_at": "2026-12-25 08:08"
+  "updated_at": "2026-12-25 15:16"
 }
