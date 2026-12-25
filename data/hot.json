@@ -155,50 +155,92 @@
         },
         {
           "rank": 4,
-          "title": "가짜 ai",
-          "heat": "",
-          "url": "https://x.com/search?q=%EA%B0%80%EC%A7%9C+ai&src=trend_click&vertical=trends"
-        },
-        {
-          "rank": 5,
           "title": "\\#メリクリauPAY",
           "heat": "",
           "url": "https://x.com/search?q=%23%E3%83%A1%E3%83%AA%E3%82%AF%E3%83%AAauPAY&src=trend_click&vertical=trends"
         },
         {
-          "rank": 6,
-          "title": "\\#WONBINxBVLGARI",
-          "heat": "",
-          "url": "https://x.com/search?q=%23WONBINxBVLGARI&src=trend_click&vertical=trends"
-        },
-        {
-          "rank": 7,
+          "rank": 5,
           "title": "トナカイ",
           "heat": "",
           "url": "https://x.com/search?q=%E3%83%88%E3%83%8A%E3%82%AB%E3%82%A4&src=trend_click&vertical=trends"
         },
         {
-          "rank": 8,
-          "title": "\\#DigitalX",
-          "heat": "",
-          "url": "https://x.com/search?q=%23DigitalX&src=trend_click&vertical=trends"
-        },
-        {
-          "rank": 9,
+          "rank": 6,
           "title": "菅野智之",
           "heat": "",
           "url": "https://x.com/search?q=%E8%8F%85%E9%87%8E%E6%99%BA%E4%B9%8B&src=trend_click&vertical=trends"
-        },
-        {
-          "rank": 10,
-          "title": "\\#러브앤딥스페이스3주년대혼",
-          "heat": "",
-          "url": "https://x.com/search?q=%23%EB%9F%AC%EB%B8%8C%EC%95%A4%EB%94%A5%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A43%EC%A3%BC%EB%85%84%EB%8C%80%ED%98%BC&src=trend_click&vertical=trends"
         }
       ],
       "name": "X",
-      "updated_at": "2026-12-25 08:08"
+      "updated_at": "2026-12-25 17:18"
+    },
+    {
+      "name": "X中文区",
+      "items": [
+        {
+          "rank": 1,
+          "title": "近平：中央、领导、公开",
+          "heat": "4M views",
+          "url": "https://x.com/search?q=%E8%BF%91%E5%B9%B3&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 2,
+          "title": "g20：近平、峰会、领导",
+          "heat": "2.5M views",
+          "url": "https://x.com/search?q=g20&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 3,
+          "title": "anthropic：美元、配置、限制",
+          "heat": "1.3M views",
+          "url": "https://x.com/search?q=anthropic&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 4,
+          "title": "总统：川普、公开、共和党",
+          "heat": "1.1M views",
+          "url": "https://x.com/search?q=%E6%80%BB%E7%BB%9F&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 5,
+          "title": "商务部长：卢特、尼克、听证会",
+          "heat": "1.1M views",
+          "url": "https://x.com/search?q=%E5%95%86%E5%8A%A1%E9%83%A8%E9%95%BF&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 6,
+          "title": "算力：AI、小时、一半",
+          "heat": "549.4K views",
+          "url": "https://x.com/search?q=%E7%AE%97%E5%8A%9B&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 7,
+          "title": "科技：AI、研究、芯片",
+          "heat": "441.1K views",
+          "url": "https://x.com/search?q=%E7%A7%91%E6%8A%80&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 8,
+          "title": "半导体：AI、反弹、芯片",
+          "heat": "415K views",
+          "url": "https://x.com/search?q=%E5%8D%8A%E5%AF%BC%E4%BD%93&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 9,
+          "title": "flash：V4.1、开源、API",
+          "heat": "339.4K views",
+          "url": "https://x.com/search?q=flash&src=trend_click&vertical=trends"
+        },
+        {
+          "rank": 10,
+          "title": "codex：gpt、Muse、折腾",
+          "heat": "301.6K views",
+          "url": "https://x.com/search?q=codex&src=trend_click&vertical=trends"
+        }
+      ],
+      "updated_at": "2026-12-25 17:18"
     }
   ],
-  "updated_at": "2026-12-25 15:16"
+  "updated_at": "2026-12-25 17:18"
 }
