@@ -288,7 +288,8 @@ def main():
 
     now = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
     data = json.loads(HOT_JSON.read_text(encoding="utf-8"))
-    sync_source_from_online(data, "抖音")
+    sync_source_from_online(data, "抖音收藏")
+    sync_source_from_online(data, "抖音热搜")
     for src in data.get("sources", []):
         if src.get("name") == "X":
             src["items"] = [
